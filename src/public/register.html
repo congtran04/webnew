@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 128, 0, 0.3);
+            text-align: center;
+            width: 300px;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        h2 {
+            color: #2e7d32;
+        }
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #81c784;
+            border-radius: 5px;
+            outline: none;
+            margin: auto;
+        }
+        button {
+            background-color: #2e7d32;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        a {
+            color: #2e7d32;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Đăng ký</h2>
+            <input type="text" id="register-username" placeholder="Tên đăng nhập">
+            <input type="password" id="register-password" placeholder="Mật khẩu">
+            <input type="email" id="register-email" placeholder="Email">
+            <button onclick="register()">Đăng ký</button>
+            <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+        </div>
+    </div>
+
+    <script>
+        async function register() {
+  let username = document.getElementById("register-username").value;
+  let email = document.getElementById("register-email").value;
+  let password = document.getElementById("register-password").value;
+
+  if (!username || !email || !password) {
+    alert("Vui lòng nhập đầy đủ thông tin!");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:5000/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, email, password })
+    });
+
+    const data = await response.json();
+    if (response.ok) {
+      alert("Đăng ký thành công!");
+      window.location.href = "login.html";
+    } else {
+      alert(data.message || "Đăng ký thất bại!");
+    }
+  } catch (error) {
+    alert("Lỗi kết nối đến server!");
+  }
+}
+    </script>
+    
+    
+</body>
+</html>

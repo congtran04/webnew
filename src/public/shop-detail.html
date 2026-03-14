@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<!-- set the encoding of your site -->
+		<meta charset="utf-8">
+		<!-- set the Compatible of your site -->
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<!-- set the page title -->
+		<title> Congtran </title>
+		<!-- include the site Google Fonts stylesheet -->
+		<link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700%7CRoboto:300,400,500,700,900&display=swap" rel="stylesheet">
+		<!-- include the site bootstrap stylesheet -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+		<script src="https://kit.fontawesome.com/6b5c6cea42.js" crossorigin="anonymous"></script>
+		<link href="css/gg.css" rel="stylesheet">
+		<link rel="stylesheet" href="css/bootstrap.css">
+		<!-- include the site fontawesome stylesheet -->
+		<link rel="stylesheet" href="css/fontawesome.css">
+		<!-- include the site stylesheet -->
+		<link rel="stylesheet" href="css/style.css">
+		<!-- include theme plugins setting stylesheet -->
+		<link rel="stylesheet" href="css/plugins.css">
+		<!-- include theme color setting stylesheet -->
+		<link rel="stylesheet" href="css/color.css">
+		<!-- include theme responsive setting stylesheet -->
+		<link rel="stylesheet" href="css/responsive.css">
+	</head>
+<body>
+	<!-- Thông báo cảm ơn -->
+<div id="toast" style="
+position: fixed;
+bottom: 30px;
+right: 30px;
+background: #28a745;
+color: white;
+padding: 12px 20px;
+border-radius: 8px;
+box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+z-index: 9999;
+display: none;
+font-weight: bold;
+">
+Cảm ơn bạn đã đánh giá! 🌟
+</div>
+
+	<!-- pageWrapper -->
+	<div id="pageWrapper">
+		<!-- header -->
+		<header id="header" class="position-relative">
+			<!-- headerHolderCol -->
+			<div class="headerHolderCol pt-lg-4 pb-lg-5 py-3">
+				<div class="container">
+					<div class="row">
+						<div class="col-12 col-sm-4">
+							<a href="javascript:void(0);" class="tel d-flex align-items-end"><i class="fa-solid fa-phone"></i>  Hotline: (+84) 368672825</a>
+						</div>
+						<div class="col-12 col-sm-4 text-center">
+							<span class="txt d-block">Wellcome To Congtranshop</span>
+						</div>
+						<div class="col-12 col-sm-4">
+							<!-- langListII -->
+							<ul class="nav nav-tabs langListII justify-content-end border-bottom-0">
+								<li class="dropdown">
+									<span>Currency: </span>
+									<a class="d-inline dropdown-toggle text-uppercase" data-toggle="dropdown" href="javascript:void(0);" role="button" aria-haspopup="true" aria-expanded="false">USD</a>
+									<div class="dropdown-menu text-uppercase pl-4 pr-4 border-0">
+										<a class="dropdown-item" href="javascript:void(0);">USD</a>
+										<a class="dropdown-item" href="javascript:void(0);">VND</a>
+										
+									</div>
+								</li>
+								<li class="dropdown m-0">
+									<span>Languages: </span>
+									<a class="d-inline dropdown-toggle text-uppercase" data-toggle="dropdown" href="javascript:void(0);" role="button" aria-haspopup="true" aria-expanded="false">EN</a>
+									<div class="dropdown-menu pl-4 pr-4">
+										<a class="dropdown-item" href="javascript:void(0);">English</a>
+										<a class="dropdown-item" href="javascript:void(0);">Vietnamese</a>
+										
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- headerHolder -->
+			<div class="headerHolder container pt-lg-5 pb-lg-7 py-4">
+				<div class="row">
+					<div class="col-6 col-sm-2">
+						<!-- mainLogo -->
+						<div class="logo">
+							<a href="index.html"><img src="images/logo.png" alt="Botanical" class="img-fluid"></a>
+						</div>
+					</div>
+					<div class="col-6 col-sm-7 col-lg-8 static-block">
+						<!-- mainHolder -->
+						<div class="mainHolder pt-lg-5 pt-3 justify-content-center">
+							<!-- pageNav2 -->
+							<nav class="navbar navbar-expand-lg navbar-light p-0 pageNav2 position-static">
+								<button type="button" class="navbar-toggle collapsed position-relative" data-toggle="collapse" data-target="#navbarNav" aria-expanded="false">
+									<span class="sr-only">Toggle navigation</span>
+									<span class="icon-bar"></span>
+									<span class="icon-bar"></span>
+									<span class="icon-bar"></span>
+								</button>
+								<div class="collapse navbar-collapse" id="navbarNav">
+									<ul class="navbar-nav mx-auto text-uppercase d-inline-block">
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button"  aria-haspopup="true" aria-expanded="false"><a href="index.html">Home</a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button"  aria-haspopup="true" aria-expanded="false"><a href="shop.html">Cửa hàng </a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="about-us.html">Giới thiệu  </a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="blog.html">Yêu thích </a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="cart-page.html">Giỏ hàng </a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="contact-us.html">Liên hệ  </a></a>
+											
+										</li>
+									</ul>
+								</div>
+							</nav>
+						</div>
+					</div>
+					<div class="col-sm-3 col-lg-2">
+						<!-- wishListII -->
+						<ul class="nav nav-tabs wishList pt-xl-5 pt-lg-4 pt-3 mr-xl-3 mr-0 justify-content-end border-bottom-0">
+							<li class="nav-item"><a class="fa-solid fa-heart" href="blog.html"><span class="num rounded d-block"></span></a></li>
+							<li class="nav-item"><a class="fa-solid fa-cart-shopping" href="cart-page.html"><span class="num rounded d-block"></span></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</header>
+		<main>
+	
+		<!-- Giữ nguyên header & footer, chỉ cập nhật phần nội dung chi tiết sản phẩm -->
+
+<!-- twoColumns -->
+<div class="twoColumns container pt-xl-23 pb-xl-20 pt-lg-20 pb-lg-20 py-md-16 py-10">
+    <div class="row mb-6">
+        <div class="col-12 col-lg-6 order-lg-1">
+            <!-- productSliderImage -->
+            <div class="productSliderImage mb-lg-0 mb-4">
+                <div>
+                    <img id="product-image" src="images/img58.jpg" alt="image description" class="img-fluid w-100">
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6 order-lg-3">
+            <!-- productTextHolder -->
+            <div class="productTextHolder overflow-hidden">
+                <h2 id="product-name" class="fwEbold mb-2">Tên sản phẩm</h2>
+                <ul id="rating-stars" class="list-unstyled ratingList d-flex flex-nowrap mb-2">
+					<li class="mr-2" data-value="1"><i class="fa-regular fa-star"></i></li>
+					<li class="mr-2" data-value="2"><i class="fa-regular fa-star"></i></li>
+					<li class="mr-2" data-value="3"><i class="fa-regular fa-star"></i></li>
+					<li class="mr-2" data-value="4"><i class="fa-regular fa-star"></i></li>
+					<li class="mr-2" data-value="5"><i class="fa-regular fa-star"></i></li>
+					<li id="rating-count">(0 đánh giá)</li>
+				  </ul>				  
+                <strong id="product-price" class="price d-block mb-5 text-green">0 VNĐ</strong>
+                <p id="product-description" class="mb-5">Mô tả sản phẩm...</p>
+
+                <div class="holder overflow-hidden d-flex flex-wrap mb-6">
+                    <a href="javascript:void(0);" onclick="addToCart(this)" class="btn btn-success fwEbold text-white md-round py-3 px-4 py-md-3 px-md-4 mr-3">Thêm vào giỏ hàng</a>
+                    <a href="javascript:void(0);" onclick="addToFavorites(this)" class="btn btn-success fwEbold text-white md-round py-3 px-4 py-md-3 px-md-4">Thêm vào yêu thích</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>					  
+				<!-- subscribeSecBlock -->
+				<section class="subscribeSecBlock bgCover col-12 pt-xl-24 pb-xl-12 pt-lg-20 pt-md-16 pt-10 pb-md-8 pb-5" style="background-image: url(images/n-bg.jpg)">
+					<header class="col-12 mainHeader mb-sm-9 mb-6 text-center">
+						<h1 class="headingIV playfair fwEblod mb-4">Ối dời ơi có gì nhắn qua email nha đừng đánh giá thấp tội em :(((</h1>
+						<span class="headerBorder d-block mb-md-5 mb-3"><span class="fa-solid fa-minus" style='font-size:50px' alt="Header Border" class="img-fluid img-bdr"></span>
+						<p class="mb-sm-6 mb-3">À quên thi thoảng AD có thêm acc mới cứ nhập email vào đê sau ad thông báo cho </p>
+					</header>
+					<form id="emailForm" class="emailForm1 mx-auto overflow-hidden d-flex flex-wrap">
+						<input type="email" id="user_email" class="form-control px-4 border-0" placeholder="Enter your mail..." required>
+						<button type="submit" class="btn btnTheme btnShop fwEbold text-white py-3 px-4">
+							Âu cơ <i class="fas fa-arrow-right ml-2"></i>
+						</button>
+					</form>
+				</section>
+			</div>
+			<!-- footerHolder -->
+			<aside class="footerHolder container-fluid overflow-hidden px-xl-20 px-lg-14 pt-xl-12 pb-xl-8 pt-lg-12 pt-md-8 pt-10 pb-lg-8">
+				<div class="d-flex flex-wrap flex-lg-nowrap">
+					<div class="coll-1 pr-3 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-7">Liên hệ </h3>
+						<ul class="list-unstyled footerContactList mb-3">
+							<li class="mb-3 d-flex flex-nowrap"><span class="fa-solid fa-location-dot"></span> <address class="fwEbold m-0">Address: Việt Hùng, Đông Anh, Hà Nôi.</address></li>
+							<li class="mb-3 d-flex flex-nowrap"><span class="fa-solid fa-phone"></span> <span class="leftAlign">Phone : <a href="javascript:void(0);">(+84) 368672825</a></span></li>
+							<li class="email d-flex flex-nowrap"><span class="fa-solid fa-envelope"></span> <span class="leftAlign">Email:  <a href="javascript:void(0);">congtranvan@gmail.com</a></span></li>
+						</ul>
+						<ul class="list-unstyled followSocailNetwork d-flex flex-nowrap">
+							<li class="fwEbold mr-xl-11 mr-sm-6 mr-4">Follow  us:</li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="javascript:void(0);" class="fab fa-facebook-f"></a></li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="javascript:void(0);" class="fab fa-twitter"></a></li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="javascript:void(0);" class="fab fa-pinterest"></a></li>
+							<li class="mr-2"><a href="javascript:void(0);" class="fab fa-google-plus-g"></a></li>
+						</ul>
+					</div>
+					<div class="coll-2 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-6">Thông tin </h3>
+						<ul class="list-unstyled footerNavList">
+							<li class="mb-1"><a href="javascript:void(0);">Sản phẩm mới </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Những Acc xịn nhất </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Blog của chúng tôi </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Giới thiệu cửa hàng </a></li>
+							<li><a href="javascript:void(0);">Chính sách bảo mật </a></li>
+						</ul>
+					</div>
+					<div class="coll-3 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-6">tài khoản </h3>
+						<ul class="list-unstyled footerNavList">
+							<li class="mb-1"><a href="javascript:void(0);">tài khoản</a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Giảm giá </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Lịch sử đặt hàng </a></li>
+							<li><a href="javascript:void(0);">Thông tin cá nhân </a></li>
+						</ul>
+					</div>
+					<div class="coll-4 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-7 pl-xl-14 pl-lg-10">Phổ biến </h3>
+						<ul class="list-unstyled tagNavList d-flex flex-wrap justify-content-lg-end mb-0">
+							<li class="text-center mb-2 mr-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Hot </a></li>
+							<li class="text-center mb-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Xịn </a></li>
+							<li class="text-center mb-2 mr-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Hàng mới </a></li>
+						</ul>
+					</div>
+				</div>
+			</aside>
+		</main>
+		<!-- footer -->
+	</div>
+	<script>
+		document.addEventListener("DOMContentLoaded", () => {
+		  const params = new URLSearchParams(window.location.search);
+		  const id = params.get("id");
+		
+		  if (id) {
+			// Nếu có ID → lấy từ server (MongoDB)
+			fetch(`http://localhost:5000/api/products/${id}`)
+			  .then(res => res.json())
+			  .then(product => {
+				if (!product || !product.name) {
+				  alert("Không tìm thấy sản phẩm trong hệ thống.");
+				  return;
+				}
+				document.getElementById("product-name").textContent = product.name;
+				document.getElementById("product-price").textContent = `${Number(product.price).toLocaleString("vi-VN")} VNĐ`;
+				document.getElementById("product-description").textContent = product.description || "Không có mô tả.";
+				document.getElementById("product-image").src = product.image || "images/default.png";
+			  })
+			  .catch(err => {
+				console.error("Lỗi khi lấy chi tiết sản phẩm:", err);
+				alert("Đã xảy ra lỗi khi tải sản phẩm.");
+			  });
+		
+		  } else {
+			// Không có ID → Dùng localStorage
+			const data = localStorage.getItem("productDetail");
+			if (!data) {
+			  alert("Không có thông tin sản phẩm!");
+			  return;
+			}
+		
+			const product = JSON.parse(data);
+			document.getElementById("product-name").textContent = product.name;
+			document.getElementById("product-price").textContent = product.price + " VNĐ";
+			document.getElementById("product-image").src = product.image;
+		
+			// Gán mô tả tùy sản phẩm
+			let description = "Sản phẩm game chất lượng cao, mua ngay để trải nghiệm!";
+			switch (product.name.trim()) {
+			  case "Acc VIP":
+				description = "Acc VIP cực khủng, full tướng – full skin – rank cao – chỉ dành cho dân chơi thứ thiệt.";
+				break;
+			  case "Acc Xịn":
+				description = "Tài khoản siêu xịn, được tuyển chọn kỹ càng từ cộng đồng người chơi uy tín.";
+				break;
+			  case "Acc Vip Pro":
+				description = "Acc VIP Pro max ping, hỗ trợ nhiều tướng hot meta, thích hợp leo rank khét lẹt.";
+				break;
+			  case "Acc trắng thông tin":
+				description = "Tài khoản trắng thông tin, login bằng mail, đảm bảo an toàn và dễ sử dụng.";
+				break;
+			  case "Acc rank thách đấu":
+				description = "Acc đang ở rank thách đấu, không dành cho người mới chơi, cực chất lượng.";
+				break;
+			  case "Acc rank cao thủ":
+				description = "Acc leo tới rank cao thủ, trang phục đa dạng, tướng đầy đủ cho mọi chiến thuật.";
+				break;
+			  case "Acc tinh anh":
+				description = "Tài khoản được build tinh gọn, phù hợp cho những ai muốn chiến thắng dễ dàng.";
+				break;
+			  case "Acc kim cương":
+				description = "Acc rank kim cương ổn định, chất lượng cao – giá mềm cho anh em cần try hard.";
+				break;
+			  case "Acc rank bạch kim":
+				description = "Tài khoản bạch kim – lựa chọn phù hợp cho người mới chơi nhưng vẫn mạnh.";
+				break;
+			}
+		
+			document.getElementById("product-description").textContent = description;
+		  }
+		});
+		</script>			
+			<script>
+				let currentProductId = null;
+				
+				function updateStarDisplay(average, count) {
+				  const fullStars = Math.round(average);
+				  const stars = document.querySelectorAll("#rating-stars li i");
+				  stars.forEach((star, i) => {
+					if (i < fullStars) {
+					  star.className = "fas fa-star";
+					} else {
+					  star.className = "far fa-star";
+					}
+				  });
+				  document.getElementById("rating-count").textContent = `(${count} đánh giá)`;
+				}
+				
+				document.addEventListener("DOMContentLoaded", () => {
+				  const params = new URLSearchParams(window.location.search);
+				  const id = params.get("id");
+				  currentProductId = id;
+				
+				  // Load dữ liệu chi tiết sản phẩm
+				  fetch(`/api/products/${id}`)
+					.then(res => res.json())
+					.then(product => {
+					  updateStarDisplay(product.rating?.average || 0, product.rating?.count || 0);
+					});
+				
+				  // Xử lý click vote
+				  document.querySelectorAll("#rating-stars li[data-value]").forEach((li) => {
+					li.addEventListener("click", () => {
+					  const value = Number(li.dataset.value);
+					  fetch(`/api/products/${currentProductId}/rate`, {
+						method: "POST",
+						headers: {
+						  "Content-Type": "application/json",
+						},
+						body: JSON.stringify({ rating: value })
+					  })
+						.then(res => res.json())
+						.then(data => {
+							showThankYouToast();
+						  updateStarDisplay(data.average, data.count); // Cập nhật lại
+						});
+					});
+				  });
+				});
+				</script>
+			<script>function showThankYouToast() {
+				const toast = document.getElementById("toast");
+				toast.style.display = "block";
+				setTimeout(() => {
+				  toast.style.display = "none";
+				}, 2500); // tự tắt sau 2.5 giây
+			  }
+			  </script>	
+
+<script>
+   function addToCart(element) {
+    const token = localStorage.getItem("token");
+    if (!token) {
+        alert("Bạn chưa đăng nhập!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    let name = "";
+    let price = 0;
+    let image = "";
+    let productId = "";
+
+    const featureCol = element.closest(".featureCol");
+    if (featureCol) {
+        const imgElement = featureCol.querySelector(".imgHolder img");
+        const titleElement = featureCol.querySelector(".title a");
+        const priceElement = featureCol.querySelector(".price");
+
+        name = titleElement ? titleElement.textContent.trim() : "";
+        price = priceElement ? Number(priceElement.textContent.trim().replace(/\D/g, '')) : 0;
+        image = imgElement ? imgElement.src : "";
+        productId = featureCol.dataset.productId || name.replace(/\s/g, '_') + "_" + price;
+    } else {
+        const nameElement = document.getElementById("product-name");
+        const priceElement = document.getElementById("product-price");
+        const imageElement = document.getElementById("product-image");
+
+        name = nameElement ? nameElement.textContent.trim() : "";
+        price = priceElement ? Number(priceElement.textContent.trim().replace(/\D/g, '')) : 0;
+        image = imageElement ? imageElement.src : "";
+
+        const params = new URLSearchParams(window.location.search);
+        productId = params.get("id") || name.replace(/\s/g, '_') + "_" + price;
+    }
+
+    if (!productId || !name || !image || isNaN(price) || price <= 0) {
+        alert("Dữ liệu sản phẩm không đầy đủ hoặc không hợp lệ.");
+        return;
+    }
+
+    const data = {
+        productId: productId,
+        name: name,
+        price: price,
+        image: image,
+        quantity: 1
+    };
+
+    fetch("http://localhost:5000/api/cart/add", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        if (!response.ok) {
+            return response.json().then(errData => {
+                if (errData.message && errData.message.includes("Sản phẩm đã có trong giỏ hàng")) {
+                    showToast("✅ Sản phẩm đã có trong giỏ hàng!", "#17a2b8"); // Xanh dương nhạt
+                    throw new Error(); // Không cần báo lỗi tiếp
+                }
+                throw new Error("Lỗi khi thêm vào giỏ hàng");
+            });
+        }
+        return response.json();
+    })
+    .then(result => {
+        if (result.success) {
+            showToast("🛒 Đã thêm vào giỏ hàng!", "#28a745"); // Xanh lá
+        }
+    })
+    .catch(error => {
+        if (error.message) {
+            console.error("Lỗi:", error.message);
+        }
+    });
+}
+
+// 🎯 Hàm hiển thị toast nhẹ nhàng
+function showToast(message, backgroundColor = "#28a745") {
+    let toast = document.getElementById("custom-toast");
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "custom-toast";
+        toast.style.position = "fixed";
+        toast.style.bottom = "30px";
+        toast.style.right = "30px";
+        toast.style.padding = "12px 20px";
+        toast.style.borderRadius = "8px";
+        toast.style.color = "white";
+        toast.style.fontWeight = "bold";
+        toast.style.zIndex = 9999;
+        toast.style.boxShadow = "0 4px 8px rgba(0,0,0,0.15)";
+        document.body.appendChild(toast);
+    }
+    toast.style.backgroundColor = backgroundColor;
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 2500); // tự biến mất sau 2.5 giây
+}
+
+</script>
+
+
+
+			  <script>
+	function addToFavorites(element) {
+    let name = "";
+    let image = "";
+    let price = 0;
+    let productId = "";
+
+    const featureCol = element.closest(".featureCol");
+    if (featureCol) {
+        const imgElement = featureCol.querySelector('.imgHolder img');
+        const titleElement = featureCol.querySelector('.title a');
+        const priceElement = featureCol.querySelector('.price strong');
+
+        name = titleElement ? titleElement.textContent.trim() : "";
+        image = imgElement ? imgElement.src : "";
+        price = priceElement ? parseInt(priceElement.innerText.replace(/\D/g, '')) : 0;
+        productId = featureCol.dataset.productId || name.replace(/\s/g, '_') + "_" + price;
+    } else {
+        const nameElement = document.getElementById("product-name");
+        const priceElement = document.getElementById("product-price");
+        const imageElement = document.getElementById("product-image");
+
+        name = nameElement ? nameElement.textContent.trim() : "";
+        price = priceElement ? parseInt(priceElement.textContent.trim().replace(/\D/g, '')) : 0;
+        image = imageElement ? imageElement.src : "";
+
+        const params = new URLSearchParams(window.location.search);
+        productId = params.get("id") || name.replace(/\s/g, '_') + "_" + price;
+    }
+
+    if (!name || !image || isNaN(price) || price <= 0) {
+        alert("Dữ liệu sản phẩm không đầy đủ hoặc không hợp lệ.");
+        return;
+    }
+
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    if (!favorites.some(item => item.name === name)) {
+        favorites.push({
+            name,
+            image,
+            price,
+            productId
+        });
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+        showToast("💖 Đã thêm vào danh sách yêu thích!", "#ff69b4");
+    } else {
+        showToast("ℹ️ Sản phẩm đã có trong danh sách yêu thích!", "#17a2b8");
+    }
+}
+			</script>	
+			<script>
+				document.getElementById("emailForm").addEventListener("submit", function (event) {
+				  event.preventDefault(); // Ngăn chặn load lại trang
+			  
+				  // Lấy email từ input
+				  var userEmail = document.getElementById("user_email").value;
+			  
+				  // Gửi email qua EmailJS
+				  emailjs.send("service_vlgsbj8", "template_ls2rlzt", {
+					user_email: userEmail,  // Dữ liệu gửi đi
+				  })
+				  .then(response => {
+					alert("Email đã được gửi thành công! 🎉");
+				  })
+				  .catch(error => {
+					alert("Lỗi khi gửi email: " + error.text);
+				  });
+				});
+			  </script>
+	<!-- include jQuery library -->
+	<script src="js/jquery-3.4.1.min.js"></script>
+	<!-- include bootstrap popper JavaScript -->
+	<script src="js/popper.min.js"></script>
+	<!-- include bootstrap JavaScript -->
+	<script src="js/bootstrap.min.js"></script>
+	<!-- include custom JavaScript -->
+	<script src="js/jqueryCustome.js"></script>
+</body>
+</html>

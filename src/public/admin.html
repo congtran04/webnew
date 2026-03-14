@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+</head>
+<body>
+  <div id="admin-wrapper">
+    <aside id="admin-sidebar">
+      <div class="sidebar-header">Admin Panel</div>
+      <ul>
+        <li><a href="#dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="#manage-products"><i class="fas fa-box"></i> Quản lý sản phẩm</a></li>
+        <li><a href="#manage-accounts"><i class="fas fa-user"></i> Quản lý tài khoản</a></li>
+      </ul>
+    </aside>
+    <main id="admin-main">
+      <div id="admin-header">
+        <button class="btn-header btn-home" onclick="goHome()">🏠 Home</button>
+        <button class="btn-header btn-logout" onclick="logout()">🚪 Đăng xuất</button>
+      </div>
+      <div class="container mt-5">
+        <h4 class="text-center">📊 Thống kê sản phẩm đã bán</h4>
+       <!-- Bọc 2 biểu đồ trong 1 thẻ cha để layout gọn -->
+<div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+  <div style="width: 400px; max-width: 100%;">
+    <canvas id="barChart"></canvas>
+  </div>
+  <div style="width: 400px; max-width: 100%;">
+    <canvas id="pieChart"></canvas>
+  </div>
+</div>
+      
+      </div>
+      
+      <h2>Quản lý tài khoản</h2>
+      <input type="text" id="search-input-account" placeholder="🔍 Tìm kiếm tài khoản..." class="search-box">
+      <div id="account-actions-message"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tên tài khoản</th>
+            <th>Email</th>
+            <th>Cấp bậc</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="account-list"></tbody>
+      </table>
+   <!-- Modal sửa tài khoản -->
+<div id="edit-account-modal" style="display:none; position:fixed; top:20%; left:50%; transform:translateX(-50%); background:#e8f5e9; padding:25px; border-radius:12px; box-shadow:0 4px 20px rgba(0,128,0,0.3); z-index:999; width:320px;">
+  <h3 style="color:#2e7d32; margin-bottom:15px; text-align:center;">Sửa tài khoản</h3>
+  <input type="text" id="edit-account-username" placeholder="Tên tài khoản mới" style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #81c784; border-radius:5px;">
+  <input type="email" id="edit-account-email" placeholder="Email mới" style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #81c784; border-radius:5px;">
+  <input type="password" id="edit-account-password" placeholder="Mật khẩu mới (tuỳ chọn)" style="width:100%; padding:8px; margin-bottom:15px; border:1px solid #81c784; border-radius:5px;">
+  <div style="text-align:right;">
+    <button onclick="submitEditAccount()" style="background-color:#2e7d32; color:#fff; padding:8px 12px; border:none; border-radius:5px; margin-right:10px;">Lưu</button>
+    <button onclick="closeAccountModal()" style="background-color:#ccc; padding:8px 12px; border:none; border-radius:5px;">Huỷ</button>
+  </div>
+</div>
+
+      <h2>Thêm sản phẩm</h2>
+      <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm" required>
+        <input type="number" id="product-price" placeholder="Giá" required>
+        <input type="file" id="product-image" accept="image/*" required>
+        <textarea id="product-description" placeholder="Mô tả sản phẩm" required></textarea>
+        <input type="text" id="product-account-username" placeholder="Tài khoản đăng nhập" required>
+  <input type="text" id="product-account-password" placeholder="Mật khẩu đăng nhập" required>
+        <button type="submit">Thêm sản phẩm</button>
+      </form>
+
+      <h2>Sản phẩm đang chờ phê duyệt</h2>
+      <div class="row" id="pending-list"></div>
+
+      <h2>Danh sách sản phẩm</h2>
+      <input type="text" id="search-input-product" placeholder="🔍 Tìm kiếm sản phẩm..." class="search-box">
+      <div class="row" id="product-list"></div>
+    
+     <!-- Modal sửa sản phẩm -->
+<div id="edit-product-modal" style="display:none; position:fixed; top:20%; left:50%; transform:translateX(-50%); background:#e8f5e9; padding:25px; border-radius:12px; box-shadow:0 4px 20px rgba(0,128,0,0.3); z-index:999; width:320px;">
+  <h3 style="color:#2e7d32; margin-bottom:15px; text-align:center;">Sửa sản phẩm</h3>
+  <input type="text" id="edit-product-name" placeholder="Tên sản phẩm mới" style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #81c784; border-radius:5px;">
+  <input type="number" id="edit-product-price" placeholder="Giá sản phẩm mới" style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #81c784; border-radius:5px;">
+  <textarea id="edit-product-description" placeholder="Mô tả sản phẩm mới" style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #81c784; border-radius:5px;"></textarea>
+  <input type="text" id="edit-product-account-username" placeholder="Tài khoản game mới" style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #81c784; border-radius:5px;">
+  <input type="text" id="edit-product-account-password" placeholder="Mật khẩu game mới" style="width:100%; padding:8px; margin-bottom:10px; border:1px solid #81c784; border-radius:5px;">
+  <input type="file" id="edit-product-image" accept="image/*" style="width:100%; padding:8px; margin-bottom:15px; border:1px solid #81c784; border-radius:5px;">
+  <div style="text-align:right;">
+    <button onclick="submitEditProduct()" style="background-color:#2e7d32; color:#fff; padding:8px 12px; border:none; border-radius:5px; margin-right:10px;">Lưu</button>
+    <button onclick="closeProductModal()" style="background-color:#ccc; padding:8px 12px; border:none; border-radius:5px;">Huỷ</button>
+  </div>
+</div>
+
+    
+      <script>
+        document.getElementById("search-input-product").addEventListener("input", (e) => {
+          const keyword = e.target.value.toLowerCase();
+          const items = document.querySelectorAll("#product-list .featureCol");
+          items.forEach(item => {
+            const title = item.querySelector(".title a").textContent.toLowerCase();
+            item.style.display = title.includes(keyword) ? "" : "none";
+          });
+        });
+    
+        document.getElementById("search-input-account").addEventListener("input", (e) => {
+          const keyword = e.target.value.toLowerCase();
+          const rows = document.querySelectorAll("#account-list tr");
+          rows.forEach(row => {
+            const username = row.children[0].textContent.toLowerCase();
+            const email = row.children[1].textContent.toLowerCase();
+            row.style.display = (username.includes(keyword) || email.includes(keyword)) ? "" : "none";
+          });
+        });
+      </script>
+    </main>
+    </div>
+    
+
+<script>
+function goHome() {
+  window.location.href = "index.html";
+}
+function logout() {
+  localStorage.clear();
+  alert("Đã đăng xuất!");
+  window.location.href = "login.html";
+}
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const token = localStorage.getItem("token");
+    const role = localStorage.getItem("role");
+
+    if (!token || !["admin", "manager", "seller"].includes(role)) {
+  alert("Bạn không có quyền truy cập trang này.");
+  window.location.href = "index.html";
+  return;
+}
+
+// Ẩn phần quản lý tài khoản nếu là seller
+if (role === "seller") {
+  document.querySelector('a[href="#manage-accounts"]').style.display = "none";
+  document.querySelector('h2:contains("Quản lý tài khoản")')?.remove();
+  document.querySelector('#search-input-account')?.remove();
+  document.querySelector('table')?.remove();
+}
+
+    fetchAccounts();
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      const keyword = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll("#account-list tr");
+      rows.forEach(row => {
+        const username = row.children[0].textContent.toLowerCase();
+        const email = row.children[1].textContent.toLowerCase();
+        row.style.display = (username.includes(keyword) || email.includes(keyword)) ? "" : "none";
+      });
+    });
+  });
+
+  function fetchAccounts() {
+  const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+
+  fetch("/api/auth/accounts", {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+  .then(res => res.json())
+  .then(data => {
+    const list = document.getElementById("account-list");
+    list.innerHTML = "";
+
+    data.forEach(acc => {
+      const { _id, username, email, role: userRole } = acc;
+
+      // Bỏ qua tài khoản admin (nếu bạn muốn ẩn admin) - Cái này đúng
+      if (userRole && userRole.toLowerCase() === "admin") return;
+
+      // Nếu username hoặc email không có, bỏ qua (an toàn)
+      if (!username || !email) return;
+
+      let actions = "";
+      const canManage = (role === "admin") || (role === "manager" && !["admin", "manager"].includes(userRole));
+
+      if (canManage) {
+        actions = `
+          <button onclick="event.preventDefault(); openEditModal('${_id}', '${username.replace(/'/g, "\\'")}', '${email.replace(/'/g, "\\'")}')">✏️ Sửa</button>
+          <button onclick="event.preventDefault(); deleteAccount('${_id}')">🗑️ Xóa</button>
+          <select onchange="promote('${_id}', this.value)">
+            <option disabled selected>Phân cấp</option>
+            <option value="user">Khách hàng</option>
+            <option value="seller">Người bán</option>
+            <option value="manager">Quản lý</option>
+          </select>
+        `;
+      } else {
+        actions = "-";
+      }
+
+      list.innerHTML += `
+        <tr>
+          <td>${username}</td>
+          <td>${email}</td>
+          <td>${userRole || "Không rõ"}</td>
+          <td>${actions}</td>
+        </tr>
+      `;
+    });
+  })
+  .catch(error => {
+    console.error("❌ Lỗi khi tải danh sách tài khoản:", error);
+    alert("Không thể tải danh sách tài khoản!");
+  });
+}
+
+  let editingId = null;
+
+// Mở Modal sửa
+function openEditModal(id, username, email) {
+  editingId = id;
+  document.getElementById("edit-account-username").value = username;
+  document.getElementById("edit-account-email").value = email;
+  document.getElementById("edit-account-password").value = "";
+  document.getElementById("edit-account-modal").style.display = "block";
+}
+
+// Đóng Modal sửa
+function closeAccountModal() {
+  document.getElementById("edit-account-modal").style.display = "none";
+}
+
+// Gửi cập nhật tài khoản
+function submitEditAccount() {
+  const token = localStorage.getItem("token");
+  const username = document.getElementById("edit-account-username").value;
+  const email = document.getElementById("edit-account-email").value;
+  const password = document.getElementById("edit-account-password").value;
+
+  fetch(`/api/auth/accounts/${editingId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ username, email, password })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      closeAccountModal();
+      fetchAccounts();
+      alert("✅ Cập nhật tài khoản thành công!");
+    } else {
+      alert("❌ Lỗi: " + (data.message || "Không cập nhật được."));
+    }
+  })
+  .catch(error => {
+    console.error("❌ Lỗi cập nhật tài khoản:", error);
+    alert("Có lỗi khi cập nhật tài khoản.");
+  });
+}
+
+
+// Xoá tài khoản
+function deleteAccount(id) {
+  const token = localStorage.getItem("token");
+  if (!confirm("Bạn có chắc muốn xoá tài khoản này không?")) return;
+
+  fetch(`/api/auth/accounts/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  })
+  .then(() => {
+    fetchAccounts();
+    alert("🗑️ Đã xoá tài khoản thành công!");
+  })
+  .catch(error => {
+    console.error("❌ Lỗi xoá tài khoản:", error);
+    alert("Có lỗi khi xoá tài khoản.");
+  });
+}
+
+// Phân cấp tài khoản
+function promote(id, newRole) {
+  const token = localStorage.getItem("token");
+
+  fetch(`/api/auth/accounts/${id}/role`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`
+    },
+    body: JSON.stringify({ role: newRole })
+  })
+  .then(() => {
+    fetchAccounts();
+    alert("✅ Đã thay đổi quyền tài khoản thành công!");
+  })
+  .catch(error => {
+    console.error("❌ Lỗi phân quyền:", error);
+    alert("Có lỗi khi thay đổi quyền tài khoản.");
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadProducts();
+  loadPendingProducts();
+});
+  </script>
+
+<script>
+  const token = localStorage.getItem("token");
+  const role = localStorage.getItem("role");
+  const username = localStorage.getItem("username");
+  
+  function loadPendingProducts() {
+    if (!['admin', 'manager', 'seller'].includes(role)) return;
+  
+    fetch("/api/products/pending", {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(products => {
+        const container = document.getElementById("pending-list");
+        if (!Array.isArray(products)) {
+          console.error("Không nhận được danh sách hợp lệ từ server:", products);
+          return;
+        }
+  
+        if (role === "seller") {
+          products = products.filter(product => product.addedBy === username);
+        }
+  
+        container.innerHTML = products.map(product => `
+          <div class="col-12 col-sm-6 col-lg-4 featureCol mb-7">
+            <div class="border">
+              <div class="imgHolder position-relative w-100 overflow-hidden">
+                <img src="${product.image}" alt="${product.name}" class="img-fluid w-100">
+                <ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+                  ${['admin', 'manager'].includes(role) ? `
+                    <li class="mr-2 overflow-hidden">
+                      <a href="#" class="btn btn-sm btn-success" onclick="event.preventDefault(); approveProduct('${product._id}')">Phê duyệt</a>
+                    </li>
+                    <li class="mr-2 overflow-hidden">
+                      <a href="#" class="btn btn-sm btn-danger" onclick="event.preventDefault(); rejectProduct('${product._id}')">Từ chối</a>
+                    </li>
+                  ` : ''}
+                </ul>
+              </div>
+              <div class="text-center py-5 px-4">
+                <span class="title d-block mb-2">${product.name}</span>
+                <span class="price d-block fwEbold">
+                  <strong>${Number(product.price).toLocaleString("vi-VN")}</strong> <small>VNĐ</small>
+                </span>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      });
+  }
+  
+  function loadProducts() {
+    fetch("/api/products")
+      .then(res => res.json())
+      .then(products => {
+        const container = document.getElementById("product-list");
+        container.innerHTML = products.map(product => `
+          <div class="col-12 col-sm-6 col-lg-4 featureCol mb-7">
+            <div class="border">
+              <div class="imgHolder position-relative w-100 overflow-hidden">
+                <img src="${product.image}" alt="${product.name}" class="img-fluid w-100">
+                <ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+                  <li class="mr-2 overflow-hidden">
+                    <a href="#" class="fa-solid fa-pen" onclick="event.preventDefault(); editProduct('${product._id}', '${product.name}', '${product.price}', '${product.description}')"></a>
+                  </li>
+                  <li class="mr-2 overflow-hidden">
+                     <a href="#" class="fa-solid fa-trash" onclick="event.preventDefault(); deleteProduct('${product._id}')"></a>
+                  </li>
+                </ul>
+              </div>
+              <div class="text-center py-5 px-4">
+                <span class="title d-block mb-2">${product.name}</span>
+                <span class="price d-block fwEbold">
+                  <strong>${Number(product.price).toLocaleString("vi-VN")}</strong> <small>VNĐ</small>
+                </span>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      });
+  }
+  
+  let currentEditingProductId = null;
+  
+  function editProduct(element) {
+  currentEditingProductId = element.dataset.id;
+  document.getElementById("edit-product-name").value = element.dataset.name;
+  document.getElementById("edit-product-price").value = element.dataset.price;
+  document.getElementById("edit-product-description").value = element.dataset.description;
+  document.getElementById("edit-product-account-username").value = element.dataset.username;
+  document.getElementById("edit-product-account-password").value = element.dataset.password;
+  document.getElementById("edit-product-image").value = "";
+  
+  document.getElementById("edit-product-modal").style.display = "block";
+}
+
+  
+  function closeProductModal() {
+    document.getElementById("edit-product-modal").style.display = "none";
+  }
+  
+  async function submitEditProduct() {
+    const name = document.getElementById("edit-product-name").value;
+    const price = document.getElementById("edit-product-price").value;
+    const description = document.getElementById("edit-product-description").value;
+    const accountUsername = document.getElementById("edit-product-account-username").value;
+    const accountPassword = document.getElementById("edit-product-account-password").value;
+    const imageFile = document.getElementById("edit-product-image").files[0];
+  
+    if (!name || !price) {
+      alert("Tên và giá sản phẩm không được để trống!");
+      return;
+    }
+  
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("price", price);
+    formData.append("description", description);
+    formData.append("accountUsername", accountUsername);
+    formData.append("accountPassword", accountPassword);
+    if (imageFile) {
+      formData.append("image", imageFile);
+    }
+  
+    try {
+      const response = await fetch(`/api/products/${currentEditingProductId}`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData
+      });
+  
+      const data = await response.json();
+      if (data.success) {
+        alert("✅ Cập nhật sản phẩm thành công!");
+        closeProductModal();
+        loadProducts();
+      } else {
+        alert("❌ Cập nhật sản phẩm thất bại!");
+      }
+    } catch (error) {
+      console.error("❌ Lỗi cập nhật sản phẩm:", error);
+      alert("Lỗi khi cập nhật sản phẩm!");
+    }
+  }
+  
+  function deleteProduct(id,event) {
+    if (event) event.preventDefault();
+    if (!confirm("Bạn có chắc muốn xóa sản phẩm này không?")) return;
+  
+    fetch(`/api/products/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${token}` }
+    })
+      .then(res => res.json())
+      .then(() => {
+        alert("🗑 Đã xóa sản phẩm!");
+        loadProducts();
+      });
+  }
+  
+  function submitProductForm() {
+    const productForm = document.getElementById("product-form");
+    productForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+  
+      const name = document.getElementById("product-name").value;
+      const price = document.getElementById("product-price").value;
+      const image = document.getElementById("product-image").files[0];
+      const description = document.getElementById("product-description").value;
+      const accountUsername = document.getElementById("product-account-username").value;
+      const accountPassword = document.getElementById("product-account-password").value;
+  
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("price", price);
+      formData.append("image", image);
+      formData.append("description", description);
+      formData.append("accountUsername", accountUsername);
+      formData.append("accountPassword", accountPassword);
+  
+      try {
+        const res = await fetch("/api/products", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+          body: formData
+        });
+  
+        const data = await res.json();
+        if (data.success) {
+          alert(role === "seller" ? "🎉 Đã thêm sản phẩm thành công! Đang chờ phê duyệt." : "🎉 Sản phẩm đã được thêm và duyệt ngay.");
+          loadProducts();
+          loadPendingProducts();
+        } else {
+          alert("❌ Lỗi khi thêm sản phẩm: " + (data.message || "Không rõ nguyên nhân."));
+        }
+      } catch (err) {
+        console.error("❌ Lỗi gửi dữ liệu:", err);
+        alert("Lỗi khi thêm sản phẩm!");
+      }
+    });
+  }
+  
+  function approveProduct(id) {
+    event.preventDefault(); // Ngăn trang tự cuộn lên đầu
+
+    fetch(`/api/products/${id}/approve`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}` }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            showToast("✅ Đã phê duyệt sản phẩm thành công!", "#28a745");
+
+            // Tự xóa sản phẩm khỏi pending-list, không reload toàn trang
+            const approvedProduct = document.querySelector(`#pending-list .featureCol[data-product-id="${id}"]`);
+            if (approvedProduct) approvedProduct.remove();
+
+            // Đồng thời load lại danh sách sản phẩm shop
+            loadProducts();
+        } else {
+            showToast("❌ Phê duyệt thất bại!", "#dc3545");
+        }
+    })
+    .catch(error => {
+        console.error("Lỗi phê duyệt:", error);
+        showToast("❌ Xảy ra lỗi khi phê duyệt sản phẩm!", "#dc3545");
+    });
+}
+
+function rejectProduct(id) {
+    event.preventDefault(); // Ngăn reload trang
+    if (!confirm("Bạn có chắc muốn từ chối sản phẩm này?")) return;
+
+    fetch(`/api/products/${id}/reject`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}` }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            showToast("🚫 Đã từ chối sản phẩm!", "#ffc107");
+
+            // Xóa ngay khỏi pending-list
+            const rejectedProduct = document.querySelector(`#pending-list .featureCol[data-product-id="${id}"]`);
+            if (rejectedProduct) rejectedProduct.remove();
+
+            loadProducts();
+        } else {
+            showToast("❌ Từ chối thất bại!", "#dc3545");
+        }
+    })
+    .catch(error => {
+        console.error("Lỗi từ chối:", error);
+        showToast("❌ Xảy ra lỗi khi từ chối sản phẩm!", "#dc3545");
+    });
+}
+  
+  submitProductForm();
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    loadProducts();
+    loadPendingProducts();
+  });
+  </script>  
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("role");
+    
+      if (role === "seller") {
+        // Ẩn menu quản lý tài khoản trong sidebar
+        const manageAccountsLink = document.querySelector('aside ul li a[href="#manage-accounts"]');
+        if (manageAccountsLink) {
+          manageAccountsLink.parentElement.style.display = "none";
+        }
+    
+        // Ẩn toàn bộ phần quản lý tài khoản trong nội dung chính
+        const elementsToHide = [
+          document.querySelector('h2:nth-of-type(1)'), // H2 Quản lý tài khoản
+          document.getElementById("search-input-account"),
+          document.getElementById("account-actions-message"),
+          document.querySelector("table")
+        ];
+    
+        elementsToHide.forEach(el => {
+          if (el) el.style.display = "none";
+        });
+      }
+    });
+    </script>
+    
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        fetch("/api/sales/by-date-detail")
+          .then(res => res.json())
+          .then(data => {
+            const labels = data.map(entry => entry.date);
+            const soldCounts = data.map(entry => entry.totalSold);
+            const revenues = data.map(entry => entry.totalRevenue);
+    
+            // Biểu đồ CỘT: Số lượng bán
+            const barCtx = document.getElementById("barChart").getContext("2d");
+            new Chart(barCtx, {
+              type: "bar",
+              data: {
+                labels: labels,
+                datasets: [{
+                  label: "Số lượng bán",
+                  data: soldCounts,
+                  backgroundColor: "rgba(54, 162, 235, 0.6)",
+                  borderColor: "rgba(54, 162, 235, 1)",
+                  borderWidth: 1,
+                  barThickness: 30
+                }]
+              },
+              options: {
+                responsive: true,
+                plugins: {
+                  datalabels: {
+                    anchor: 'end',
+                    align: 'start',
+                    color: '#000',
+                    font: {
+                      weight: 'bold',
+                      size: 12
+                    },
+                    formatter: Math.round
+                  },
+                  title: {
+                    display: true,
+                    text: 'Biểu đồ số lượng bán theo ngày'
+                  }
+                },
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    ticks: {
+                      precision: 0,
+                      stepSize: 1,
+                      callback: val => Number.isInteger(val) ? val : null
+                    }
+                  }
+                }
+              },
+              plugins: [ChartDataLabels]
+            });
+    
+            // Biểu đồ TRÒN: Doanh thu
+            const pieCtx = document.getElementById("pieChart").getContext("2d");
+            new Chart(pieCtx, {
+              type: "pie",
+              data: {
+                labels: labels,
+                datasets: [{
+                  label: "Doanh thu",
+                  data: revenues,
+                  backgroundColor: [
+                    "#FF6384", "#36A2EB", "#FFCE56", "#4BC0C0",
+                    "#9966FF", "#FF9F40", "#C9CBCF", "#FF6384"
+                  ]
+                }]
+              },
+              options: {
+                responsive: true,
+                plugins: {
+                  datalabels: {
+                    color: "#fff",
+                    font: {
+                      weight: 'bold',
+                      size: 12
+                    },
+                    formatter: value => value.toLocaleString() + " đ"
+                  },
+                  title: {
+                    display: true,
+                    text: "Biểu đồ doanh thu theo ngày"
+                  }
+                }
+              },
+              plugins: [ChartDataLabels]
+            });
+          })
+          .catch(err => console.error("Lỗi biểu đồ:", err));
+      });
+    </script>
+    
+    
+</body>
+</html>

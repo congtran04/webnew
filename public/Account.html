@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botanical - Tài Khoản</title>
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700%7CRoboto:300,400,500,700,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: url('https://source.unsplash.com/1600x900/?gaming') no-repeat center center/cover;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .account-container {
+            max-width: 450px;
+            background: rgba(0, 128, 0, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+        .btn-custom {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #45a049;
+        }
+        .edit-section {
+            display: none;
+        }
+    </style>
+    <script>
+        function toggleEdit() {
+            document.querySelector('.edit-section').style.display = 'block';
+        }
+
+        function saveChanges() {
+            let name = document.getElementById("name-input").value;
+            let phone = document.getElementById("phone-input").value;
+            let address = document.getElementById("address-input").value;
+            
+            document.getElementById("name-display").innerText = name;
+            document.getElementById("phone-display").innerText = phone ? phone : "";
+            document.getElementById("address-display").innerText = address ? address : "";
+            
+            let fileInput = document.getElementById("avatar-upload");
+            if (fileInput.files && fileInput.files[0]) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById("avatar-preview").src = e.target.result;
+                }
+                reader.readAsDataURL(fileInput.files[0]);
+            }
+
+            document.querySelector('.edit-section').style.display = 'none';
+        }
+
+        function logout() {
+            alert("Bạn đã đăng xuất thành công!");
+            window.location.href = "login.html"; 
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</head>
+<body>
+    <div class="account-container">
+        <span class="close-btn" onclick="goBack()">&times;</span>
+        <h2 class="account-header">Tài Khoản Của Tôi</h2>
+        <img src="https://via.placeholder.com/100" alt="Avatar" class="avatar" id="avatar-preview">
+        <p class="info"><strong>Họ và Tên:</strong> <span id="name-display">Nguyễn Văn A</span></p>
+        <p class="info"><strong>Số Điện Thoại:</strong> <span id="phone-display"></span></p>
+        <p class="info"><strong>Địa Chỉ:</strong> <span id="address-display"></span></p>
+        <button class="btn-custom" onclick="toggleEdit()">Chỉnh Sửa Thông Tin</button>
+        <button class="btn-custom" onclick="logout()">Đăng Xuất</button>
+        
+        <div class="edit-section">
+            <h3>Chỉnh Sửa Thông Tin</h3>
+            <label>Họ và Tên:</label>
+            <input type="text" id="name-input" value="Nguyễn Văn A">
+            <label>Số Điện Thoại:</label>
+            <input type="text" id="phone-input" placeholder="Nhập số điện thoại">
+            <label>Địa Chỉ:</label>
+            <input type="text" id="address-input" placeholder="Nhập địa chỉ">
+            <label>Đổi Mật Khẩu:</label>
+            <input type="password" placeholder="Nhập mật khẩu mới">
+            <label>Ảnh Đại Diện:</label>
+            <input type="file" accept="image/*" id="avatar-upload">
+            <button class="btn-custom" onclick="saveChanges()">Lưu Thay Đổi</button>
+        </div>
+    </div>
+</body>
+</html>

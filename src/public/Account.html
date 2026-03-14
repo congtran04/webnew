@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>congtran Tài Khoản</title>
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700%7CRoboto:300,400,500,700,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: url('https://source.unsplash.com/1600x900/?gaming') no-repeat center center/cover;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .account-container {
+            max-width: 450px;
+            background: rgba(0, 128, 0, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+        .avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 10px auto;
+    display: block;
+    border: 2px solid #fff;
+}
+
+        .btn-custom {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #45a049;
+        }
+        .edit-section {
+    display: none;
+    text-align: left;
+    margin-top: 20px;
+}
+
+.edit-section label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.edit-section input[type="text"],
+.edit-section input[type="password"],
+.edit-section input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: none;
+}
+
+    </style>
+    <script>
+        function toggleEdit() {
+            document.querySelector('.edit-section').style.display = 'block';
+        }
+
+        async function saveChanges() {
+    const token = localStorage.getItem("token");
+    const name = document.getElementById("name-input").value;
+    const phone = document.getElementById("phone-input").value;
+    const address = document.getElementById("address-input").value;
+    const password = document.getElementById("password-input")?.value;
+    const avatarFile = document.getElementById("avatar-upload").files[0];
+
+    const formData = new FormData();
+    formData.append("username", name);
+    formData.append("phone", phone);
+    formData.append("address", address);
+    if (password) formData.append("password", password);
+    if (avatarFile) formData.append("avatar", avatarFile);
+
+    try {
+        const res = await fetch("http://localhost:5000/api/users/update", {
+            method: "PUT",
+            headers: {
+                Authorization: `Bearer ${token}`
+            },
+            body: formData
+        });
+
+        const data = await res.json();
+        if (data.success) {
+            alert("✅ Cập nhật thành công!");
+            if (data.avatar) {
+                document.getElementById("avatar-preview").src = data.avatar;
+            }
+            document.getElementById("name-display").innerText = name;
+            document.getElementById("phone-display").innerText = phone;
+            document.getElementById("address-display").innerText = address;
+            document.querySelector(".edit-section").style.display = "none";
+        } else {
+            alert("❌ Lỗi: " + data.message);
+        }
+    } catch (err) {
+        console.error("Lỗi:", err);
+        alert("❌ Có lỗi xảy ra khi lưu dữ liệu.");
+    }
+}
+        function logout() {
+            alert("Bạn đã đăng xuất thành công!");
+            window.location.href = "login.html"; 
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</head>
+<body>
+    <div class="account-container">
+        <span class="close-btn" onclick="goBack()">&times;</span>
+        <h2 class="account-header">Tài Khoản Của Tôi</h2>
+        <img src="https://via.placeholder.com/100" alt="Avatar" class="avatar" id="avatar-preview">
+        <p class="info"><strong>Họ và Tên:</strong> <span id="name-display">Nguyễn Văn A</span></p>
+        <p class="info"><strong>Số Điện Thoại:</strong> <span id="phone-display"></span></p>
+        <p class="info"><strong>Địa Chỉ:</strong> <span id="address-display"></span></p>
+        <button class="btn-custom" onclick="toggleEdit()">Chỉnh Sửa Thông Tin</button>
+        <button class="btn-custom" onclick="logout()">Đăng Xuất</button>
+        
+        <div class="edit-section">
+            <h3>Chỉnh Sửa Thông Tin</h3>
+            <label for="name-input">Họ và Tên:</label>
+            <input type="text" id="name-input" value="Nguyễn Văn A">
+        
+            <label for="phone-input">Số Điện Thoại:</label>
+            <input type="text" id="phone-input" placeholder="Nhập số điện thoại">
+        
+            <label for="address-input">Địa Chỉ:</label>
+            <input type="text" id="address-input" placeholder="Nhập địa chỉ">
+        
+            <label for="password-input" id="password-input">Đổi Mật Khẩu:</label>
+            <input type="password" id="password-input" placeholder="Nhập mật khẩu mới">
+        
+            <label for="avatar-upload">Ảnh Đại Diện:</label>
+            <input type="file" accept="image/*" id="avatar-upload">
+        
+            <button class="btn-custom" onclick="saveChanges()">Lưu Thay Đổi</button>
+        </div>        
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const token = localStorage.getItem("token");
+            if (!token) {
+                alert("Bạn chưa đăng nhập!");
+                window.location.href = "login.html";
+                return;
+            }
+        
+            try {
+                const res = await fetch("http://localhost:5000/api/users/profile", {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data) {
+                    document.getElementById("name-display").innerText = data.username || "";
+                    document.getElementById("phone-display").innerText = data.phone || "";
+                    document.getElementById("address-display").innerText = data.address || "";
+        
+                    document.getElementById("name-input").value = data.username || "";
+                    document.getElementById("phone-input").value = data.phone || "";
+                    document.getElementById("address-input").value = data.address || "";
+        
+                    if (data.avatar) {
+                        document.getElementById("avatar-preview").src = "http://localhost:5000" + data.avatar;
+                    }
+                }
+            } catch (err) {
+                console.error("❌ Không lấy được dữ liệu tài khoản:", err);
+                alert("Không thể tải thông tin tài khoản.");
+            }
+        });
+        </script>
+        
+</body>
+</html>

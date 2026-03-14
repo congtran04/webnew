@@ -1,0 +1,1130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- set the encoding of your site -->
+	<meta charset="utf-8">
+	<!-- set the Compatible of your site -->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- set the page title -->
+	<title>congtran </title>
+	<!-- include the site Google Fonts stylesheet -->
+	<link href="css/gg.css" rel="stylesheet">
+	<!-- include the site bootstrap stylesheet -->
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<link rel="stylesheet" href="css/fontawesome.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	<script src="https://kit.fontawesome.com/6b5c6cea42.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/plugins.css">
+<link rel="stylesheet" href="css/color.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/admin.css">
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+</head>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+  emailjs.init("wZbvmNjq5SS18u0Ox"); // Thay YOUR_PUBLIC_KEY bằng Public Key của bạn
+</script>
+
+<body>
+	<!-- pageWrapper -->
+	<div id="pageWrapper">
+		<!-- pageHeader -->
+		<header id="header" class="pt-lg-5 pt-md-3 pt-2 position-absolute w-100">
+			<div class="container-fluid px-xl-17 px-lg-5 px-md-3 px-0 d-flex flex-wrap">
+				<div class="col-6 col-sm-3 col-lg-2 order-sm-2 order-md-0 dis-none">
+					<!-- langList -->
+					<ul class="nav nav-tabs langList pt-xl-6 pt-lg-4 pt-3 border-bottom-0">
+						<li>
+							<a class="fa-solid fa-bars" data-toggle="dropdown" href="javascript:void(0);" role="button" aria-haspopup="true" aria-expanded="false"></a>
+							<div class="dropdown-menu pl-4 pr-4">
+								<a class="dropdown-item" href="login.html">Đăng nhập</a>
+								<a class="dropdown-item" href="register.html">Đăng ký </a>
+								<a class="dropdown-item" href="login.html">Đăng xuất </a>
+							</div>
+						</li>
+						<li class="dropdown">
+							<a class="dropdown-toggle text-uppercase" data-toggle="dropdown" href="javascript:void(0);" role="button" aria-haspopup="true" aria-expanded="false" id="current-lang">ENG</a>
+							<div class="dropdown-menu pl-4 pr-4">
+								<a class="dropdown-item" href="javascript:void(0);" onclick="changeLanguage('en')">English</a>
+								<a class="dropdown-item" href="javascript:void(0);" onclick="changeLanguage('vi')">Vietnamese</a>
+							</div>
+						</li>
+						<li class="dropdown">
+							<a class="dropdown-toggle text-uppercase" data-toggle="dropdown" href="javascript:void(0);" role="button" aria-haspopup="true" aria-expanded="false">USD</a>
+							<div class="dropdown-menu text-uppercase pl-4 pr-4 border-0">
+								<a class="dropdown-item" href="javascript:void(0);">USD</a>
+								<a class="dropdown-item" href="javascript:void(0);">VND</a>
+							</div>
+						</li>
+					</ul>
+				</div>
+				<div class="col-12 col-sm-6 col-lg-8 static-block">
+					<!-- mainHolder -->
+					<div class="mainHolder justify-content-center">
+						<!-- pageNav1 -->
+						<nav class="navbar navbar-expand-lg navbar-light p-0 pageNav1 position-static">
+							<button type="button" class="navbar-toggle collapsed position-relative mt-md-2" data-toggle="collapse" data-target="#navbarNav" aria-expanded="false">
+								<span class="sr-only">Toggle navigation</span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+								<span class="icon-bar"></span>
+							</button>
+							<div class="collapse navbar-collapse" id="navbarNav">
+								<ul class="navbar-nav mx-auto text-uppercase d-inline-block">
+									<li class="nav-item active dropdown">
+										<a class="dropdown-toggle d-block" role="button" aria-haspopup="true" aria-expanded="false"><a href="index.html">Home</a>
+										
+									</li>
+									<li class="nav-item dropdown">
+										<a class="dropdown-toggle d-block" role="button"  aria-haspopup="true" aria-expanded="false"><a href="shop.html">Cửa hàng </a></a>
+					
+									</li>
+									<li class="nav-item">
+										<a class="d-block" href="about-us.html">Giới thiệu </a>
+									</li>
+									<li class="nav-item">
+										<a class="nLogo" href="index.html"><img src="images/logo.png" alt="Botanical" class="img-fluid"></a>
+									</li>
+									<li class="nav-item dropdown">
+										<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="blog.html">Yêu thích </a></a>
+										
+									</li>
+									<li class="nav-item dropdown">
+										<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="cart-page.html">Giỏ hàng </a></a>
+										
+									</li>
+									<li class="nav-item">
+										<a id="admin-link" class="d-block" href="contact-us.html">Liên hệ</a>
+									</li>
+									<li class="nav-item" id="admin-nav" style="display: none;">
+										<a id="admin-link" class="d-block" href="admin.html">Admin</a>
+									</li>
+								</ul>
+							</div>
+						</nav>
+						
+					</div>
+				</div>
+				<div class="col-6 col-sm-3 col-lg-2 order-sm-3 order-md-0 dis-none">
+					<!-- wishList -->
+					<ul class="nav nav-tabs wishList pt-xl-5 pt-lg-4 pt-3 mr-xl-3 mr-0 justify-content-end border-bottom-0">
+						<li class="nav-item">
+							<a class="fa-solid fa-magnifying-glass" href="shop.html" onclick="redirectToSearch()"></a>
+						</li>
+						<li class="nav-item">
+                            <a class="fa-solid fa-heart" href="blog.html"></a>
+                             </li>
+
+                            <li class="nav-item">
+                            <a class="fa-solid fa-cart-shopping" href="cart-page.html"></a>
+                            </li>
+                    <li class="nav-item user-box">
+  <a href="#">
+    <i class="fa-solid fa-user"></i>
+    <pa11n id="usernameDisplay"><spa11n>
+  </a>
+</li>
+					</ul>
+				</div>
+			</div>
+		</header>
+		<!-- main -->
+		<main>
+			<!-- introBlock -->
+			<section class="introBlock position-relative">
+				<div class="slick-fade">
+					<div>
+						<div class="align w-100 d-flex align-items-center bgCover" style="background-image: url(images/b-bg3.jpg);">
+							<!-- holder -->
+							<div class="container position-relative holder pt-xl-10 pt-0">
+								<!-- py-12 pt-lg-30 pb-lg-25 -->
+								<div class="row">
+									<div class="col-12 col-xl-7">
+										<div class="txtwrap pr-lg-10">
+											<span class="title d-block text-uppercase fwEbold position-relative pl-2 mb-lg-5 mb-sm-3 mb-1">wellcome to congtranshop</span>
+											<h2 class="fwEbold position-relative mb-xl-7 mb-lg-5">Nick full vip đẳng cấp </h2>
+											<p class="mb-xl-15 mb-lg-10">Shop bán acc uy tín nhất hệ mặt trời .</p>
+											<a href="shop.html" class="btn btnTheme btnShop fwEbold text-white md-round py-2 px-3 py-md-3 px-md-4">Shop Now <i class="fas fa-arrow-right ml-2"></i></a>
+										</div>
+									</div>
+									<div class="imgHolder3">
+										<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<div class="align w-100 d-flex align-items-center bgCover" style="background-image: url(images/b-bg3.jpg);">
+							<!-- holder -->
+							<div class="container position-relative holder pt-xl-10 pt-0">
+								<!-- py-12 pt-lg-30 pb-lg-25 -->
+								<div class="row">
+									<div class="col-12 col-xl-7">
+										<div class="txtwrap pr-lg-10">
+											<span class="title d-block text-uppercase fwEbold position-relative pl-2 mb-lg-5 mb-sm-3 mb-1">wellcome to congtranshop</span>
+											<h2 class="fwEbold position-relative mb-xl-7 mb-lg-5">Người bán uy tín  </h2>
+											<p class="mb-xl-15 mb-lg-10">Không lo về chất lượng  .</p>
+											<a href="shop.html" class="btn btnTheme btnShop fwEbold text-white md-round py-2 px-3 py-md-3 px-md-4">Shop Now <i class="fas fa-arrow-right ml-2"></i></a>
+										</div>
+									</div>
+									<div class="imgHolder3">
+										<img src="images/dep.jpg" alt="image description" class="img-fluid w-100">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<div class="align w-100 d-flex align-items-center bgCover" style="background-image: url(images/b-bg3.jpg);">
+							<!-- holder -->
+							<div class="container position-relative holder pt-xl-10 pt-0">
+								<!-- py-12 pt-lg-30 pb-lg-25 -->
+								<div class="row">
+									<div class="col-12 col-xl-7">
+										<div class="txtwrap pr-lg-10">
+											<span class="title d-block text-uppercase fwEbold position-relative pl-2 mb-lg-5 mb-sm-3 mb-1">wellcome to congtranshop</span>
+											<h2 class="fwEbold position-relative mb-xl-7 mb-lg-5">Nhiều game đa dạng </h2>
+											<p class="mb-xl-15 mb-lg-10">Thoải mái lựa chọn đê .</p>
+											<a href="shop.html" class="btn btnTheme btnShop fwEbold text-white md-round py-2 px-3 py-md-3 px-md-4">Shop Now <i class="fas fa-arrow-right ml-2"></i></a>
+										</div>
+									</div>
+									<div class="imgHolder3">
+										<img src="images/acc-valorant-1.jpg" alt="image description" class="img-fluid w-100">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="slickNavigatorsWrap">
+					<a href="#" class="slick-prev"><i class="fas fa-long-arrow-alt-left"></i></a>
+					<a href="#" class="slick-next"><i class="fas fa-long-arrow-alt-right"></i></a>
+				</div>
+			</section>
+			<!-- chooseUs-sec -->
+			<section class="chooseUs-sec container pt-xl-22 pt-lg-20 pt-md-16 pt-10 pb-xl-12 pb-md-7 pb-2">
+				<div class="row">
+					<div class="col-12 col-lg-6 mb-lg-0 mb-4">
+						<img src="images/daidien.png" alt="image description" class="img-fluid">
+					</div>
+					<div class="col-12 col-lg-6 pr-4">
+						<h2 class="headingII fwEbold playfair position-relative mb-6 pb-5">Tại sao bạn lại chọn Congtranshop ?</h2>
+						<p class="mb-xl-14 mb-lg-10">Chủ shop đã đi thua mua lại những acc game chất lượng tốt nhất, xịn xò bậc nhất để bán cho khách hàng thân yêu, chỉ mong khách hàng tin tưởng và ủng hộ... <a href="javascript:void(0);" class="btnMore"><i>Xem thêm </i></a></p>
+						<!-- chooseList -->
+						<ul class="list-unstyled chooseList">
+							<li class="d-flex justify-content-start mb-xl-7 mb-lg-5 mb-3">
+								<span class="fa-solid fa-thumbs-up" style='font-size:50px'></span>
+								<div class="alignLeft d-flex justify-content-start flex-wrap">
+									<h3 class="headingIII fwEbold mb-2">Uy tín </h3>
+									<p>Từ lúc shop mở bán đến giờ, chưa từng có phản hồi tiêu cực nào đến từ khác hàng.</p>
+								</div>
+							</li>
+							<li class="d-flex justify-content-start mb-xl-6 mb-lg-5 mb-4">
+								<span class="fa-solid fa-thumbs-up" style='font-size:50px'></span>
+								<div class="alignLeft d-flex justify-content-start flex-wrap">
+									<h3 class="headingIII fwEbold mb-2">Acc trắng thông tin </h3>
+									<p>Cam kết khi mua acc đều trắng thông tin 100%.</p>
+								</div>
+							</li>
+							<li class="d-flex justify-content-start">
+								<span class="fa-solid fa-thumbs-up" style='font-size:50px'></span>
+								<div class="alignLeft d-flex justify-content-start flex-wrap">
+									<h3 class="headingIII fwEbold mb-2">Giả rẻ </h3>
+									<p>Sở hữu những con acc ngon, chất lượng nhưng giá cả thì lại rẻ.</p>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+			<!-- featureSec -->
+			<section class="featureSec container-fluid overflow-hidden pt-xl-12 pt-lg-10 pt-md-80 pt-5 pb-xl-10 pb-lg-4 pb-md-2 px-xl-14 px-lg-7">
+				<!-- mainHeader -->
+				<header class="col-12 mainHeader mb-7 text-center">
+					<h1 class="headingIV playfair fwEblod mb-4">Acc nổi bật </h1>
+					<span class="headerBorder d-block mb-md-5 mb-3"><span class="fa-solid fa-minus" style='font-size:50px' alt="Header Border" class="img-fluid img-bdr"></span>
+					<p>Đây đều là những acc game tâm đắc của Ad mọi hay ủng hộ nha.</p>
+				</header>
+				<div class="col-12 p-0 overflow-hidden d-flex flex-wrap">
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6" data-product-id="ACC_VIP_123">
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc VIP</a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>500.000</strong> <small>VNĐ</small>
+								</span>
+							</div>							
+						</div>
+					</div>
+					
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6">
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc Xịn </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>400.000</strong> <small>VNĐ</small>
+								</span>
+							</div>
+						</div>
+					</div>
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6">
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc Vip Pro </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>600.000</strong> <small>VNĐ</small>
+								</span>
+							</div>
+						</div>
+					</div>
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6">
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc Xịn </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>700.000</strong> <small>VNĐ</small>
+								</span>
+							</div>
+						</div>
+					</div>
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6">
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc trắng thông tin </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>750.000</strong> <small>VNĐ</small>
+								</span>
+							</div>							
+						</div>
+					</div>
+					
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6" >
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc rank thách đấu </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>1.000.000</strong> <small>VNĐ</small>
+								</span>
+							</div>							
+						</div>
+					</div>
+					
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6" >
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc rank cao thủ </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>800.000</strong> <small>VNĐ</small>
+								</span>
+							</div>							
+						</div>
+					</div>
+					
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6" >
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc tinh anh </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>600.000</strong> <small>VNĐ</small>
+								</span>
+							</div>							
+						</div>
+					</div>
+					
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6" >
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc kim cương </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>400.000</strong> <small>VNĐ</small>
+								</span>
+							</div>							
+						</div>
+					</div>
+					
+					<!-- featureCol -->
+					<div class="featureCol px-3 mb-6" >
+						<div class="border">
+							<div class="imgHolder position-relative w-100 overflow-hidden">
+								<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+							</div>
+							<div class="product-info text-center py-xl-5 py-sm-4 py-2 px-xl-2 px-1">
+								<span class="title d-block mb-2">
+									<a href="shop-detail.html">Acc rank bạch kim </a>
+								</span>
+								<span class="price d-block fwEbold">
+									<strong>200.000</strong> <small>VNĐ</small>
+								</span>
+							</div>							
+						</div>
+					</div>
+					
+			</section>
+			<!-- contactListBlock -->
+			<div class="contactListBlock container overflow-hidden pt-xl-8 pt-lg-10 pt-md-8 pt-4 pb-xl-12 pb-lg-10 pb-md-4 pb-1">
+				<div class="row">
+					<div class="col-12 col-sm-6 col-lg-3 mb-4 mb-lg-0">
+						<!-- contactListColumn -->
+						<div class="contactListColumn border overflow-hidden py-xl-5 py-md-3 py-2 px-xl-6 px-md-3 px-3 d-flex">
+							<span class="fas fa-truck" style='font-size:48px;color:green'></span>
+							<div class="alignLeft pl-2">
+								<strong class="headingV fwEbold d-block mb-1">Miễn phí ship 100%</strong>
+								<p class="m-0">Cho đơn trên $100</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-3 mb-4 mb-lg-0">
+						<!-- contactListColumn -->
+						<div class="contactListColumn border overflow-hidden py-xl-5 py-md-3 py-2 px-xl-6 px-md-3 px-3 d-flex">
+							<span class="fa-solid fa-gift" style='font-size:48px;color:green'></span>
+							<div class="alignLeft pl-2">
+								<strong class="headingV fwEbold d-block mb-1">Tặng quà nè </strong>
+								<p class="m-0">Đương nhiên là cho đơn trên $100 rồi </p>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-3 mb-4 mb-lg-0">
+						<!-- contactListColumn -->
+						<div class="contactListColumn border overflow-hidden py-xl-5 py-md-3 py-2 px-xl-4 px-md-2 px-3 d-flex">
+							<span class="fas fa-sync-alt" style='font-size:48px;color:green'></span>
+							<div class="alignLeft pl-2">
+								<strong class="headingV fwEbold d-block mb-1">Trả lại  &amp; Đổi hàng </strong>
+								<p class="m-0">trong 1 tuần thôi nhá </p>
+							</div>
+						</div>
+					</div>
+					<div class="col-12 col-sm-6 col-lg-3 mb-4 mb-lg-0">
+						<!-- contactListColumn -->
+						<div class="contactListColumn border overflow-hidden py-xl-5 py-md-3 py-2 px-xl-6 px-md-3 px-3 d-flex">
+							<span class="fa-solid fa-phone" style='font-size:48px;color:green'></span>
+							<div class="alignLeft pl-2">
+								<strong class="headingV fwEbold d-block mb-1">Hỗ trợ 24 / 7</strong>
+								<p class="m-0">Mỗi tớ rep thôi nên lâu quá thì thông cảm nhá </p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- productOfferSec -->
+			<div class="productOfferSec container overflow-hidden py-xl-12 py-lg-10 py-md-8 py-5">
+				<div class="row">
+					<div class="col-12 col-sm-6 mb-sm-0 mb-2">
+						<a href="shop.html" class="w-100"><img src="images/img1.png" alt="image description" class="img-fluid"></a>
+					</div>
+					<div class="col-12 col-sm-6">
+						<a href="shop.html" class="w-100"><img src="images/img1.png" alt="image description" class="img-fluid"></a>
+					</div>
+				</div>
+			</div>
+			<!-- dealSecHolder -->
+			<section class="dealSecHolder container-fluid overflow-hidden py-xl-12 py-lg-10 py-md-8 py-5">
+				<!-- mainHeader -->
+				<header class="col-12 mainHeader mb-7 text-center">
+					<h1 class="headingIV playfair fwEblod mb-5">Ưu đã hằng ngày </h1>
+					<span class="headerBorder d-block mb-md-5 mb-3"><span class="fa-solid fa-minus" style='font-size:50px' alt="Header Border" class="img-fluid img-bdr"></span>
+					<p class="mb-6">Có rất nhiều acc game khác nhau, các game thủ tha hồ lựa chọn .</p>
+					<div id="defaultCountdown" class="comming-timer"></div>
+				</header>
+				<!-- dealSlider -->
+				<div class="dealSlider w-100 px-xl-10 px-lg-5 px-md-2">
+					<div>
+						<!-- featureCol -->
+						<div class="featureCol position-relative w-100 px-3 mb-sm-8 mb-6">
+							<div class="border">
+								<div class="imgHolder position-relative w-100 overflow-hidden">
+									<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+								</div>			
+								<div class="text-center py-5 px-2">
+									<span class="title d-block mb-2"><a href="shop-detail.html">Acc vip </a></span>
+									<span class="price d-block fwEbold"><strong>500.000</strong> <small>VNĐ</small></span>
+									<span class="hotOffer fwEbold text-uppercase text-white position-absolute d-block">HOT</span>
+									<span class="hotOffer green fwEbold text-uppercase text-white position-absolute d-block">Sale</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<!-- featureCol -->
+						<div class="featureCol px-3 w-100 mb-sm-8 mb-6">
+							<div class="border">
+								<div class="imgHolder position-relative w-100 overflow-hidden">
+									<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+								</div>
+								<div class="text-center py-5 px-2">
+									<span class="title d-block mb-2"><a href="shop-detail.html">Acc đỉnh nóc  </a></span>
+									<span class="price d-block fwEbold"><strong>400.000</strong> <small>VNĐ</small></span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<!-- featureCol -->
+						<div class="featureCol position-relative w-100 px-3 mb-sm-8 mb-6">
+							<div class="border">
+								<div class="imgHolder position-relative w-100 overflow-hidden">
+									<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+								</div>
+								<div class="text-center py-5 px-2">
+									<span class="title d-block mb-2"><a href="shop-detail.html">Acc kịch trần  </a></span>
+									<span class="price d-block fwEbold"><strong>400.000</strong> <small>VNĐ</small></span>
+									<span class="hotOffer green fwEbold text-uppercase text-white position-absolute d-block">Sale</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<!-- featureCol -->
+						<div class="featureCol px-3 w-100 mb-sm-8 mb-6">
+							<div class="border">
+								<div class="imgHolder position-relative w-100 overflow-hidden">
+									<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+								</div>
+								<div class="text-center py-5 px-2">
+									<span class="title d-block mb-2"><a href="shop-detail.html">Acc bay phấp phới </a></span>
+									<span class="price d-block fwEbold"><strong>400.000</strong> <small>VNĐ</small></span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<!-- featureCol -->
+						<div class="featureCol position-relative w-100 px-3 mb-sm-8 mb-6">
+							<div class="border">
+								<div class="imgHolder position-relative w-100 overflow-hidden">
+									<img src="images/daidien.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+								</div>
+								<div class="text-center py-5 px-2">
+									<span class="title d-block mb-2"><a href="shop-detail.html">Bán cả chủ shop này </a></span>
+									<span class="price d-block fwEbold"><strong>100.000</strong> <small>VNĐ</small></span>
+									<span class="hotOffer fwEbold text-uppercase text-white position-absolute d-block">HOT</span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<!-- featureCol -->
+						<div class="featureCol px-3 w-100 mb-sm-8 mb-6">
+							<div class="border">
+								<div class="imgHolder position-relative w-100 overflow-hidden">
+									<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+								</div>
+								<div class="text-center py-5 px-2">
+									<span class="title d-block mb-2"><a href="shop-detail.html">Acc game </a></span>
+									<span class="price d-block fwEbold"><strong>800.000</strong> <small>VNĐ</small></span>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div>
+						<!-- featureCol -->
+						<div class="featureCol w-100 px-3 mb-sm-8 mb-6">
+							<div class="border">
+								<div class="imgHolder position-relative w-100 overflow-hidden">
+									<img src="images/img1.png" alt="image description" class="img-fluid w-100">
+								<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+									</li>									
+									<li class="mr-2 overflow-hidden">
+										<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+									</li>
+									<li class="mr-2 overflow-hidden">
+										<a href="shop-detail.html" class="fa-solid fa-eye"></a>
+									</li>
+								</ul>
+								</div>
+								<div class="text-center py-5 px-2">
+									<span class="title d-block mb-2"><a href="shop-detail.html">Acc đểu </a></span>
+									<span class="price d-block fwEbold"><strong>50.000</strong> <small>VNĐ</small></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+			<!-- partnerSec -->
+			<div class="partnerSec container overflow-hidden pt-xl-12 pb-xl-23 pt-lg-10 pt-md-8 pt-5 pb-lg-20 pb-md-16 pb-10">
+				<div class="row">
+					<div class="col-12">
+						<!-- partnerSlider -->
+						<div class="partnerSlider d-flex flex-wrap">
+							<div>
+								<div class="logoColumn d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);"><img src="images/logo.png" alt="Partner Logo" class="img-fluid"></a>
+								</div>
+							</div>
+							<div>
+								<div class="logoColumn d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);"><img src="images/logo.png" alt="Partner Logo" class="img-fluid"></a>
+								</div>
+							</div>
+							<div>
+								<div class="logoColumn d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);"><img src="images/logo.png" alt="Partner Logo" class="img-fluid"></a>
+								</div>
+							</div>
+							<div>
+								<div class="logoColumn d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);"><img src="images/logo.png" alt="Partner Logo" class="img-fluid"></a>
+								</div>
+							</div>
+							<div>
+								<div class="logoColumn d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);"><img src="images/logo.png" alt="Partner Logo" class="img-fluid"></a>
+								</div>
+							</div>
+							<div>
+								<div class="logoColumn d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);"><img src="images/logo.png" alt="Partner Logo" class="img-fluid"></a>
+								</div>
+							</div>
+							<div>
+								<div class="logoColumn d-flex align-items-center justify-content-center">
+									<a href="javascript:void(0);"><img src="images/logo.png" alt="Partner Logo" class="img-fluid"></a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="container-fluid px-xl-20 px-lg-14">
+				<!-- subscribeSecBlock -->
+				<section class="subscribeSecBlock bgCover col-12 pt-xl-24 pb-xl-12 pt-lg-20 pt-md-16 pt-10 pb-md-8 pb-5" style="background-image: url(images/n-bg.jpg)">
+					<header class="col-12 mainHeader mb-sm-9 mb-6 text-center">
+						<h1 class="headingIV playfair fwEblod mb-4">Ối dời ơi có gì nhắn qua email nha đừng đánh giá thấp tội em :(((</h1>
+						<span class="headerBorder d-block mb-md-5 mb-3"><span class="fa-solid fa-minus" style='font-size:50px' alt="Header Border" class="img-fluid img-bdr"></span>
+						<p class="mb-sm-6 mb-3">À quên thi thoảng AD có thêm acc mới cứ nhập email vào đê sau ad thông báo cho </p>
+					</header>
+					<form id="emailForm" class="emailForm1 mx-auto overflow-hidden d-flex flex-wrap">
+						<input type="email" id="user_email" class="form-control px-4 border-0" placeholder="Enter your mail..." required>
+						<button type="submit" class="btn btnTheme btnShop fwEbold text-white py-3 px-4">
+							Âu cơ <i class="fas fa-arrow-right ml-2"></i>
+						</button>
+					</form>
+				</section>
+			</div>
+			<!-- footerHolder -->
+			<aside class="footerHolder container-fluid overflow-hidden px-xl-20 px-lg-14 pt-xl-12 pb-xl-8 pt-lg-12 pt-md-8 pt-10 pb-lg-8">
+				<div class="d-flex flex-wrap flex-lg-nowrap">
+					<div class="coll-1 pr-3 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-7">Liên hệ </h3>
+						<ul class="list-unstyled footerContactList mb-3">
+							<li class="mb-3 d-flex flex-nowrap"><span class="fa-solid fa-location-dot"></span> <address class="fwEbold m-0">Address: Việt Hùng, Đông Anh, Hà Nôi.</address></li>
+							<li class="mb-3 d-flex flex-nowrap"><span class="fa-solid fa-phone"></span> <span class="leftAlign">Phone : <a href="javascript:void(0);">(+84) 368672825</a></span></li>
+							<li class="email d-flex flex-nowrap"><span class="fa-solid fa-envelope"></span> <span class="leftAlign">Email:  <a href="javascript:void(0);">congtranvan@gmail.com</a></span></li>
+						</ul>
+						<ul class="list-unstyled followSocailNetwork d-flex flex-nowrap">
+							<li class="fwEbold mr-xl-11 mr-sm-6 mr-4">Follow  us:</li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="https://www.facebook.com/vancong.04" class="fab fa-facebook-f"></a></li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="javascript:void(0);" class="fab fa-twitter"></a></li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="javascript:void(0);" class="fab fa-pinterest"></a></li>
+							<li class="mr-2"><a href="javascript:void(0);" class="fab fa-google-plus-g"></a></li>
+						</ul>
+					</div>
+					<div class="coll-2 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-6">Thông tin </h3>
+						<ul class="list-unstyled footerNavList">
+							<li class="mb-1"><a href="javascript:void(0);">Sản phẩm mới </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Những Acc xịn nhất </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Blog của chúng tôi </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Giới thiệu cửa hàng </a></li>
+							<li><a href="javascript:void(0);">Chính sách bảo mật </a></li>
+						</ul>
+					</div>
+					<div class="coll-3 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-6">tài khoản </h3>
+						<ul class="list-unstyled footerNavList">
+							<li class="mb-1"><a href="javascript:void(0);">tài khoản</a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Giảm giá </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Lịch sử đặt hàng </a></li>
+							<li><a href="javascript:void(0);">Thông tin cá nhân </a></li>
+						</ul>
+					</div>
+					<div class="coll-4 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-7 pl-xl-14 pl-lg-10">Phổ biến </h3>
+						<ul class="list-unstyled tagNavList d-flex flex-wrap justify-content-lg-end mb-0">
+							<li class="text-center mb-2 mr-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Hot </a></li>
+							<li class="text-center mb-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Xịn </a></li>
+							<li class="text-center mb-2 mr-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Hàng mới </a></li>
+						</ul>
+					</div>
+				</div>
+			</aside>
+		</main>
+		<!-- footer -->
+		
+	</div>
+	<!-- include jQuery library -->
+	<script src="js/jquery-3.4.1.min.js"></script>
+	<!-- include bootstrap popper JavaScript -->
+	<script src="js/popper.min.js"></script>
+	<!-- include bootstrap JavaScript -->
+	<script src="js/bootstrap.min.js"></script>
+	<!-- include custom JavaScript -->
+	<script src="js/jqueryCustome.js"></script>
+	<!-- Language -->
+	<script >function changeLanguage(lang) {
+		localStorage.setItem("language", lang);
+		applyLanguage();
+	}
+
+	function applyLanguage() {
+		let lang = localStorage.getItem("language") || "vi";
+		let translations = {
+			vi: {
+				loginTitle: "Đăng nhập",
+				loginButton: "Đăng nhập",
+				registerText: "Chưa có tài khoản?",
+				registerLink: "Đăng ký"
+			},
+			en: {
+				loginTitle: "Login",
+				loginButton: "Login",
+				registerText: "Don't have an account?",
+				registerLink: "Sign up"
+			}
+		};
+		document.getElementById("login-title").textContent = translations[lang].loginTitle;
+		document.getElementById("login-button").textContent = translations[lang].loginButton;
+		document.getElementById("register-text").childNodes[0].textContent = translations[lang].registerText + " ";
+		document.getElementById("register-link").textContent = translations[lang].registerLink;
+	}
+
+	document.addEventListener("DOMContentLoaded", applyLanguage);</script>
+
+<script>
+	document.addEventListener("DOMContentLoaded", function () {
+        console.log("✅ Script đang chạy...");
+
+        const role = localStorage.getItem("role");
+        console.log("🎯 Role từ localStorage:", role);
+
+        const adminNav = document.getElementById("admin-nav");
+        console.log("🔗 adminNav có tồn tại không?", adminNav);
+
+        // ✅ Cho tất cả các vai trò có quyền truy cập admin.html đều thấy menu admin
+        if (adminNav && ["admin", "manager", "seller"].includes(role)) {
+            adminNav.style.display = "block";
+            console.log("✅ Hiển thị menu admin cho:", role);
+        } else {
+            console.log("❌ Không có quyền truy cập menu admin");
+        }
+    });
+</script>
+
+<script>
+    function addToCart(element) {
+        const token = localStorage.getItem("token");
+        if (!token) {
+            alert("Bạn chưa đăng nhập!");
+            console.log("Token không tồn tại trong localStorage");
+            window.location.href = "login.html";
+            return;
+        }
+
+        const productCard = element.closest('.featureCol');
+        if (!productCard) {
+            console.error("Không tìm thấy thẻ chứa sản phẩm.");
+            return;
+        }
+
+        const imgElement = productCard.querySelector('.imgHolder img');
+        const image = imgElement ? imgElement.src : '';
+        const titleElement = productCard.querySelector('.title a');
+        const name = titleElement ? titleElement.textContent.trim() : '';
+        const priceElement = productCard.querySelector('.price');
+        let price = 0;
+        if (priceElement) {
+            const priceText = priceElement.textContent.trim();
+            price = parseFloat(priceText.replace(/\D/g, ''));
+        }
+        const productId = productCard.dataset.productId || name.replace(/\s/g, '_') + "_" + price;
+
+        // ✅ Kiểm tra và chuyển đổi kiểu dữ liệu trước khi gửi
+        const quantity = 1; // Quantity mặc định là 1, bạn có thể lấy từ input nếu có
+        const parsedPrice = Number(price);  // Chuyển price sang Number
+        if (isNaN(parsedPrice)) {
+            alert("Giá sản phẩm không hợp lệ.");
+            console.error("Giá sản phẩm không hợp lệ:", price);
+            return; // Dừng việc thêm vào giỏ hàng nếu giá không hợp lệ
+        }
+
+        if (!productId || !name || !image || isNaN(quantity) || quantity < 1) {
+            alert("Dữ liệu sản phẩm không đầy đủ hoặc không hợp lệ.");
+            console.error("Dữ liệu sản phẩm không hợp lệ:", { productId, name, image, quantity });
+            return; // dừng nếu dữ liệu không hợp lệ
+        }
+
+        const data = {
+            productId: productId,
+            name: name,
+            price: parsedPrice, // Sử dụng parsedPrice
+            image: image,
+            quantity: 1
+        };
+
+        fetch("http://localhost:5000/api/cart/add", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(errData => {
+                    // Kiểm tra lỗi cụ thể từ server (sản phẩm đã có trong giỏ)
+                    if (errData.message && errData.message.includes("Sản phẩm đã có trong giỏ hàng")) {
+                        throw new Error("Hàng của bạn đã thêm vào giỏ.");
+                    }
+                    throw new Error("Lỗi khi thêm vào giỏ hàng");
+                });
+            }
+            return response.json();
+        })
+        .then(result => {
+            if (result.success) {
+                showNotification("🛒 Đã thêm vào giỏ hàng!");
+            } else {
+                console.error("Lỗi thêm giỏ hàng:", result.message);
+                alert(result.message || "Thêm vào giỏ hàng thất bại.");
+            }
+        })
+        .catch(error => {
+            console.error("Lỗi fetch:", error);
+            alert(error.message); // Hiển thị thông báo lỗi từ catch
+        });
+    }
+
+    // Hàm hiển thị thông báo
+    function showNotification(message) {
+        const notification = document.createElement("div");
+        notification.className = "cart-notification";
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+</script>
+
+		<script>
+			function addToFavorites(element) {
+	const productCard = element.closest('.featureCol');
+	const name = productCard.querySelector('.title a').innerText.trim();
+	const image = productCard.querySelector('.imgHolder img').getAttribute('src');
+
+	// ✅ Cập nhật phần lấy giá
+	const priceElement = productCard.querySelector('.price strong');
+	const price = priceElement ? priceElement.innerText.trim() + " VNĐ" : "Không rõ giá";
+
+	let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+	// Kiểm tra sản phẩm đã tồn tại chưa
+	if (!favorites.some(item => item.name === name)) {
+		favorites.push({
+			name,
+			image,
+			salePrice: price
+		});
+		localStorage.setItem("favorites", JSON.stringify(favorites));
+		alert("Đã thêm vào danh sách yêu thích!");
+	} else {
+		alert("Sản phẩm đã có trong danh sách yêu thích.");
+	}
+}
+
+
+		</script>	  
+
+<script>
+	document.addEventListener("DOMContentLoaded", () => {
+	  document.querySelectorAll(".featureCol").forEach(col => {
+		const name = col.querySelector(".title a")?.innerText.trim();
+		const price = col.querySelector(".price strong")?.innerText.trim();
+		const image = col.querySelector(".imgHolder img")?.getAttribute("src");
+		const viewLink = col.querySelector(".fa-eye");
+		const titleLink = col.querySelector(".title a");
+	
+		const productData = { name, price, image };
+	
+		if (viewLink) {
+		  viewLink.addEventListener("click", () => {
+			localStorage.setItem("productDetail", JSON.stringify(productData));
+		  });
+		}
+	
+		if (titleLink) {
+		  titleLink.addEventListener("click", () => {
+			localStorage.setItem("productDetail", JSON.stringify(productData));
+		  });
+		}
+	  });
+	});
+	</script>
+	
+	<script>
+		document.getElementById("emailForm").addEventListener("submit", function (event) {
+		  event.preventDefault(); // Ngăn chặn load lại trang
+	  
+		  // Lấy email từ input
+		  var userEmail = document.getElementById("user_email").value;
+	  
+		  // Gửi email qua EmailJS
+		  emailjs.send("service_vlgsbj8", "template_ls2rlzt", {
+			user_email: userEmail,  // Dữ liệu gửi đi
+		  })
+		  .then(response => {
+			alert("Email đã được gửi thành công! 🎉");
+		  })
+		  .catch(error => {
+			alert("Lỗi khi gửi email: " + error.text);
+		  });
+		});
+	  </script>	
+	  <script>
+const username = localStorage.getItem("username");
+
+if (username) {
+    document.getElementById("usernameDisplay").innerText = username;
+}
+</script>
+</body>
+</html>

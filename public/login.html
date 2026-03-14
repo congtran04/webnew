@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 128, 0, 0.3);
+            text-align: center;
+            width: 300px;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        h2 {
+            color: #2e7d32;
+        }
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #81c784;
+            border-radius: 5px;
+            outline: none;
+            margin: auto;
+        }
+        button {
+            background-color: #2e7d32;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        a {
+            color: #2e7d32;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2 id="login-title">Đăng nhập</h2>
+            <input type="text" id="login-username" placeholder="Tên đăng nhập">
+            <input type="password" id="login-password" placeholder="Mật khẩu">
+            <button onclick="login()" id="login-button">Đăng nhập</button>
+            <p id="register-text">Chưa có tài khoản? <a href="register.html" id="register-link">Đăng ký</a></p>
+        </div>
+        <div>
+            <button onclick="changeLanguage('vi')">Tiếng Việt</button>
+            <button onclick="changeLanguage('en')">English</button>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            let username = document.getElementById("login-username").value;
+            let password = document.getElementById("login-password").value;
+            
+            if (!username || !password) {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+            
+            let storedPassword = localStorage.getItem(username);
+            if (storedPassword === password) {
+                localStorage.setItem("loggedInUser", username);
+                alert("Đăng nhập thành công!");
+                window.location.href = "index.html";
+            } else {
+                alert("Tên đăng nhập hoặc mật khẩu không đúng!");
+            }
+        }
+
+        function checkLogin() {
+            if (!localStorage.getItem("loggedInUser")) {
+                window.location.href = "login.html";
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("loggedInUser");
+            alert("Bạn đã đăng xuất!");
+            window.location.href = "login.html";
+        }
+
+
+
+        
+        function changeLanguage(lang) {
+            localStorage.setItem("language", lang);
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            let lang = localStorage.getItem("language") || "vi";
+            let translations = {
+                vi: {
+                    loginTitle: "Đăng nhập",
+                    loginButton: "Đăng nhập",
+                    registerText: "Chưa có tài khoản?",
+                    registerLink: "Đăng ký"
+                },
+                en: {
+                    loginTitle: "Login",
+                    loginButton: "Login",
+                    registerText: "Don't have an account?",
+                    registerLink: "Sign up"
+                }
+            };
+            document.getElementById("login-title").textContent = translations[lang].loginTitle;
+            document.getElementById("login-button").textContent = translations[lang].loginButton;
+            document.getElementById("register-text").childNodes[0].textContent = translations[lang].registerText + " ";
+            document.getElementById("register-link").textContent = translations[lang].registerLink;
+        }
+
+        document.addEventListener("DOMContentLoaded", applyLanguage);
+    </script>
+</body>
+</html>

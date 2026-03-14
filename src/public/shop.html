@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<!-- set the encoding of your site -->
+	<meta charset="utf-8">
+	<!-- set the Compatible of your site -->
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- set the page title -->
+	<title>congtran </title>
+	<!-- include the site Google Fonts stylesheet -->
+	<link href="css/gg.css" rel="stylesheet">
+	<!-- include the site bootstrap stylesheet -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	<script src="https://kit.fontawesome.com/6b5c6cea42.js" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="css/bootstrap.css">
+	<!-- include the site fontawesome stylesheet -->
+	<link rel="stylesheet" href="css/fontawesome.css">
+	<!-- include the site stylesheet -->
+	<link rel="stylesheet" href="css/style.css">
+	<!-- include theme plugins setting stylesheet -->
+	<link rel="stylesheet" href="css/plugins.css">
+	<!-- include theme color setting stylesheet -->
+	<link rel="stylesheet" href="css/color.css">
+	<!-- include theme responsive setting stylesheet -->
+	<link rel="stylesheet" href="css/responsive.css">
+	<link rel="stylesheet" href="css/admin.css">
+	<style>
+		.toast-notification {
+		  position: fixed;
+		  bottom: 30px;
+		  right: 30px;
+		  min-width: 280px;
+		  background-color: #28a745; /* mặc định: xanh lá đậm */
+		  color: white;
+		  padding: 14px 20px;
+		  border-radius: 8px;
+		  font-weight: bold;
+		  font-size: 16px;
+		  z-index: 9999;
+		  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+		  display: flex;
+		  align-items: center;
+		  gap: 12px;
+		  animation: slideUpFadeOut 3s forwards;
+		}
+		
+		/* Animation toast */
+		@keyframes slideUpFadeOut {
+		  0% {
+			opacity: 0;
+			transform: translateY(20px);
+		  }
+		  10%, 80% {
+			opacity: 1;
+			transform: translateY(0);
+		  }
+		  100% {
+			opacity: 0;
+			transform: translateY(-20px);
+		  }
+		}
+		</style>
+		
+		
+	<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+	emailjs.init("wZbvmNjq5SS18u0Ox"); // Thay YOUR_PUBLIC_KEY bằng Public Key của bạn
+  </script>
+<body>
+	<!-- pageWrapper -->
+	<div id="pageWrapper">
+		<!-- header -->
+		<header id="header" class="position-relative">
+			<!-- headerHolderCol -->
+			<div class="headerHolderCol pt-lg-4 pb-lg-5 py-3">
+				<div class="container">
+					<div class="row">
+						<div class="col-12 col-sm-4">
+							<a href="javascript:void(0);" class="tel d-flex align-items-end"><i class="fa-solid fa-phone"></i>  Hotline: (+84) 368672825</a>
+						</div>
+						<div class="col-12 col-sm-4 text-center">
+							<span class="txt d-block">Wellcome To Congtranshop </span>
+						</div>
+						<div class="col-12 col-sm-4">
+							<!-- langListII -->
+							<ul class="nav nav-tabs langListII justify-content-end border-bottom-0">
+								<li class="dropdown">
+									<span>Currency: </span>
+									<a class="d-inline dropdown-toggle text-uppercase" data-toggle="dropdown" href="javascript:void(0);" role="button" aria-haspopup="true" aria-expanded="false">USD</a>
+									<div class="dropdown-menu text-uppercase pl-4 pr-4 border-0">
+										<a class="dropdown-item" href="javascript:void(0);">USD</a>
+										<a class="dropdown-item" href="javascript:void(0);">VND</a>
+									</div>
+								</li>
+								<li class="dropdown m-0">
+									<span>Languages: </span>
+									<a class="d-inline dropdown-toggle text-uppercase" data-toggle="dropdown" href="javascript:void(0);" role="button" aria-haspopup="true" aria-expanded="false">EN</a>
+									<div class="dropdown-menu pl-4 pr-4">
+										<a class="dropdown-item" href="javascript:void(0);">English</a>
+										<a class="dropdown-item" href="javascript:void(0);">Vietnamese</a>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- headerHolder -->
+			<div class="headerHolder container pt-lg-5 pb-lg-7 py-4">
+				<div class="row">
+					<div class="col-6 col-sm-2">
+						<!-- mainLogo -->
+						<div class="logo">
+							<a href="javascript:void(0);"><img src="images/logo.png" alt="Botanical" class="img-fluid"></a>
+						</div>
+					</div>
+					<div class="col-6 col-sm-7 col-lg-8 static-block">
+						<!-- mainHolder -->
+						<div class="mainHolder pt-lg-5 pt-3 justify-content-center">
+							<!-- pageNav2 -->
+							<nav class="navbar navbar-expand-lg navbar-light p-0 pageNav2 position-static">
+								<button type="button" class="navbar-toggle collapsed position-relative" data-toggle="collapse" data-target="#navbarNav" aria-expanded="false">
+									<span class="sr-only">Toggle navigation</span>
+									<span class="icon-bar"></span>
+									<span class="icon-bar"></span>
+									<span class="icon-bar"></span>
+								</button>
+								<div class="collapse navbar-collapse" id="navbarNav">
+									<ul class="navbar-nav mx-auto text-uppercase d-inline-block">
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button"  aria-haspopup="true" aria-expanded="false"><a href="index.html">Home</a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button"  aria-haspopup="true" aria-expanded="false"><a href="shop.html">Cửa hàng </a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="about-us.html">Giới thiệu  </a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="blog.html">Yêu thích </a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="cart-page.html">Giỏ hàng </a></a>
+											
+										</li>
+										<li class="nav-item dropdown">
+											<a class="dropdown-toggle d-block" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><a href="contact-us.html">Liên hệ  </a></a>
+											
+										</li>
+									</ul>
+								</div>
+							</nav>
+						</div>
+					</div>
+					<div class="col-sm-3 col-lg-2">
+						<ul class="nav nav-tabs wishList pt-xl-5 pt-lg-4 pt-3 mr-xl-3 mr-0 justify-content-end border-bottom-0">
+							<li class="nav-item"><a class="fa-solid fa-heart" href="blog.html"><span class="num rounded d-block"></span></a></li>
+							<li class="nav-item"><a class="fa-solid fa-cart-shopping" href="cart-page.html"><span class="num rounded d-block"></span></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</header>
+		<!-- main -->
+		<main>
+			<!-- twoColumns -->
+			<div class="twoColumns container pt-lg-23 pb-lg-20 pt-md-16 pb-md-4 pt-10 pb-4">
+				<div class="row">
+					<div class="col-12 col-lg-9 order-lg-3">
+						<!-- content -->
+						<article id="content">
+							<!-- show-head -->
+							<header class="show-head d-flex flex-wrap justify-content-between mb-7">
+								
+								<!-- sortGroup -->
+								<div class="sortGroup">
+									<div class="d-flex flex-nowrap align-items-center">
+										<strong class="groupTitle mr-2">Sort by:</strong>
+										<div class="dropdown">
+											<button class="dropdown-toggle buttonReset" type="button" id="sortGroup" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sắp xếp </button>
+											<ul class="dropdown-menu dropdown-menu-right" aria-labelledby="sortGroup">
+												<li><a href="javascript:void(0);" id="sort-price-asc">Giá tiền A → Z</a></li>
+<li><a href="javascript:void(0);" id="sort-price-desc">Giá tiền Z → A</a></li>
+<li><a href="javascript:void(0);" id="sort-name-asc">Chữ cái A → Z</a></li>
+<li><a href="javascript:void(0);" id="sort-name-desc">Chữ cái Z → A</a></li>
+
+											</ul>											
+										</div>
+									</div>
+								</div>
+							</header>
+							<div class="row">
+								<!-- featureCol -->
+								<!-- featureCol -->
+								<div class="row" id="shop-products"></div>
+								
+								<div class="col-12 pt-3 mb-lg-0 mb-md-6 mb-3">
+									<!-- pagination -->
+									<ul class="list-unstyled pagination d-flex justify-content-center align-items-end">
+										<li><a href="javascript:void(0);"><i class="fas fa-chevron-left"></i></a></li>
+										<li class="active"><a href="javascript:void(0);">1</a></li>
+										<li><a href="javascript:void(0);">2</a></li>
+										<li>...</li>
+										<li><a href="javascript:void(0);"><i class="fas fa-chevron-right"></i></a></li>
+									</ul>
+								</div>
+							</div>
+						</article>
+					</div>
+					<div class="col-12 col-lg-3 order-lg-1">
+						<!-- sidebar -->
+						<aside id="sidebar">
+							<!-- widget -->
+							<section class="widget overflow-hidden mb-9">
+								<form action="javascript:void(0);" class="searchForm position-relative border">
+									<fieldset>
+										<input id="search-input" type="search" class="form-control" placeholder="Search product...">
+										<button type="button" class="position-absolute" onclick="searchProducts()">
+											<i class="fa-solid fa-magnifying-glass"></i>
+										</button>
+									</fieldset>
+								</form>
+							</section>
+							<!-- widget -->
+							<section class="widget overflow-hidden mb-9">
+								<h3 class="headingVII fwEbold text-uppercase mb-5">Phân loại ACC </h3>
+								<ul class="list-unstyled categoryList mb-0">
+									<li class="mb-5 overflow-hidden"><a href="javascript:void(0);">ACC Vip </span></a></li>
+									<li class="mb-5 overflow-hidden"><a href="javascript:void(0);">ACC trắng thông tin </span></a></li>
+									<li class="mb-4 overflow-hidden"><a href="javascript:void(0);">ACC rank cao thủ  </span></a></li>
+									<li class="mb-5 overflow-hidden"><a href="javascript:void(0);">Rack rank thách đấu  </span></a></li>
+									<li class="overflow-hidden"><a href="javascript:void(0);">Acc rank bạch kim  </a></li>
+								</ul>
+							</section>
+							<!-- widget -->
+							<section class="widget mb-9">
+								<h3 class="headingVII fwEbold text-uppercase mb-6">Lọc theo giá tiền </h3>
+								<!-- filter ranger form -->
+								<form action="javascript:void(0);" class="filter-ranger-form">
+									<div id="slider-range"></div>
+									<input type="hidden" id="amount1" name="amount1">
+									<input type="hidden" id="amount2" name="amount2">
+									<div class="get-results-wrap d-flex align-items-center justify-content-between">
+										<button type="button" class="btn btnTheme btn-shop fwEbold md-round px-3 pt-1 pb-2 text-uppercase">Lọc </button>
+										<p id="amount" class="mb-0"></p>
+									</div>
+								</form>
+							</section>
+							<!-- widget -->
+							
+							<!-- widget -->
+							
+						</aside>
+					</div>
+				</div>
+			</div>
+			<div class="container mb-lg-24 mb-md-16 mb-10">
+				<!-- subscribeSecBlock -->
+				<section class="subscribeSecBlock bgCover col-12 pt-lg-24 pb-lg-12 pt-md-16 pb-md-8 py-10" style="background-image: url(images/n-bg3.jpg)">
+					<header class="col-12 mainHeader mb-9 text-center">
+						<h1 class="headingIV playfair fwEblod mb-4">Ối dời ơi có gì nhắn qua email nha đừng đánh giá thấp tội em :(((</h1>
+						<span class="headerBorder d-block mb-md-5 mb-3"><span class="fa-solid fa-minus" style='font-size:50px' alt="Header Border" class="img-fluid img-bdr"></span>
+						<p class="mb-sm-6 mb-3">À quên thi thoảng AD có thêm acc mới cứ nhập email vào đê sau ad thông báo cho </p>
+					</header>
+					<form id="emailForm" class="emailForm1 mx-auto overflow-hidden d-flex flex-wrap">
+						<input type="email" id="user_email" class="form-control px-4 border-0" placeholder="Enter your mail..." required>
+						<button type="submit" class="btn btnTheme btnShop fwEbold text-white py-3 px-4">
+							Âu cơ <i class="fas fa-arrow-right ml-2"></i>
+						</button>
+					</form>
+				</section>
+			</div>
+			<!-- footerHolder -->
+			<aside class="footerHolder container-fluid overflow-hidden px-xl-20 px-lg-14 pt-xl-12 pb-xl-8 pt-lg-12 pt-md-8 pt-10 pb-lg-8">
+				<div class="d-flex flex-wrap flex-lg-nowrap">
+					<div class="coll-1 pr-3 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-7">Liên hệ </h3>
+						<ul class="list-unstyled footerContactList mb-3">
+							<li class="mb-3 d-flex flex-nowrap"><span class="fa-solid fa-location-dot"></span> <address class="fwEbold m-0">Address: Việt Hùng, Đông Anh, Hà Nôi.</address></li>
+							<li class="mb-3 d-flex flex-nowrap"><span class="fa-solid fa-phone"></span> <span class="leftAlign">Phone : <a href="javascript:void(0);">(+84) 368672825</a></span></li>
+							<li class="email d-flex flex-nowrap"><span class="fa-solid fa-envelope"></span> <span class="leftAlign">Email:  <a href="javascript:void(0);">congtranvan@gmail.com</a></span></li>
+						</ul>
+						<ul class="list-unstyled followSocailNetwork d-flex flex-nowrap">
+							<li class="fwEbold mr-xl-11 mr-sm-6 mr-4">Follow  us:</li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="javascript:void(0);" class="fab fa-facebook-f"></a></li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="javascript:void(0);" class="fab fa-twitter"></a></li>
+							<li class="mr-xl-6 mr-sm-4 mr-2"><a href="javascript:void(0);" class="fab fa-pinterest"></a></li>
+							<li class="mr-2"><a href="javascript:void(0);" class="fab fa-google-plus-g"></a></li>
+						</ul>
+					</div>
+					<div class="coll-2 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-6">Thông tin </h3>
+						<ul class="list-unstyled footerNavList">
+							<li class="mb-1"><a href="javascript:void(0);">Sản phẩm mới </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Những Acc xịn nhất </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Blog của chúng tôi </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Giới thiệu cửa hàng </a></li>
+							<li><a href="javascript:void(0);">Chính sách bảo mật </a></li>
+						</ul>
+					</div>
+					<div class="coll-3 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-6">tài khoản </h3>
+						<ul class="list-unstyled footerNavList">
+							<li class="mb-1"><a href="javascript:void(0);">tài khoản</a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Giảm giá </a></li>
+							<li class="mb-2"><a href="javascript:void(0);">Lịch sử đặt hàng </a></li>
+							<li><a href="javascript:void(0);">Thông tin cá nhân </a></li>
+						</ul>
+					</div>
+					<div class="coll-4 mb-sm-4 mb-3 mb-lg-0">
+						<h3 class="headingVI fwEbold text-uppercase mb-7 pl-xl-14 pl-lg-10">Phổ biến </h3>
+						<ul class="list-unstyled tagNavList d-flex flex-wrap justify-content-lg-end mb-0">
+							<li class="text-center mb-2 mr-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Hot </a></li>
+							<li class="text-center mb-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Xịn </a></li>
+							<li class="text-center mb-2 mr-2"><a href="javascript:void(0);" class="md-round d-block py-2 px-2">Hàng mới </a></li>
+						</ul>
+					</div>
+				</div>
+			</aside>
+		</main>
+		<!-- footer -->
+		
+	</div>
+	<!-- include jQuery library -->
+	<script src="js/jquery-3.4.1.min.js"></script>
+	<!-- include bootstrap popper JavaScript -->
+	<script src="js/popper.min.js"></script>
+	<!-- include bootstrap JavaScript -->
+	<script src="js/bootstrap.min.js"></script>
+	<!-- include custom JavaScript -->
+	<script src="js/jqueryCustome.js"></script>
+	<script>
+		document.addEventListener("DOMContentLoaded", function () {
+			if (sessionStorage.getItem("searchFocus") === "true") {
+				document.getElementById("search-input").focus();
+				sessionStorage.removeItem("searchFocus");
+			}
+		});
+		
+		function searchProducts() {
+			let keyword = document.getElementById("search-input").value.toLowerCase();
+			let products = document.querySelectorAll(".featureCol");
+		
+			products.forEach(product => {
+				let name = product.querySelector(".title a").innerText.toLowerCase();
+				if (name.includes(keyword)) {
+					product.style.display = "block";
+				} else {
+					product.style.display = "none";
+				}
+			});
+		}
+		</script>
+<script>
+	let currentProducts = [];
+
+	// Lấy sản phẩm từ server
+	function renderProducts(products) {
+	const container = document.getElementById("shop-products");
+	container.innerHTML = products.map(product => `
+		<div class="col-12 col-sm-6 col-lg-4 featureCol mb-7" data-product-id="${product._id}">
+			<div class="border">
+				<div class="imgHolder position-relative w-100 overflow-hidden">
+					<img src="${product.image}" alt="${product.name}" class="img-fluid w-100">
+					<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+						<li class="mr-2 overflow-hidden">
+							<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+						</li>
+						<li class="mr-2 overflow-hidden">
+							<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+						</li>
+						<li class="mr-2 overflow-hidden">
+							<a href="shop-detail.html?id=${product._id}" class="fa-solid fa-eye"></a>
+						</li>
+					</ul>
+				</div>
+				<div class="text-center py-5 px-4">
+					<span class="title d-block mb-2">
+						<a href="shop-detail.html?id=${product._id}">${product.name}</a>
+					</span>
+					<span class="price d-block fwEbold">
+						<strong>${Number(product.price).toLocaleString("vi-VN")}</strong> <small>VNĐ</small>
+					</span>
+				</div>
+			</div>
+		</div>
+	`).join("");
+}
+
+
+	// Các nút sắp xếp
+	document.getElementById("sort-price-asc").addEventListener("click", () => {
+		const sorted = [...currentProducts].sort((a, b) => a.price - b.price);
+		renderProducts(sorted);
+	});
+
+	document.getElementById("sort-price-desc").addEventListener("click", () => {
+		const sorted = [...currentProducts].sort((a, b) => b.price - a.price);
+		renderProducts(sorted);
+	});
+
+	document.getElementById("sort-name-asc").addEventListener("click", () => {
+		const sorted = [...currentProducts].sort((a, b) => a.name.localeCompare(b.name));
+		renderProducts(sorted);
+	});
+
+	document.getElementById("sort-name-desc").addEventListener("click", () => {
+		const sorted = [...currentProducts].sort((a, b) => b.name.localeCompare(a.name));
+		renderProducts(sorted);
+	});
+	async function loadAndRenderProducts() {
+		const res = await fetch("/api/products");
+		const data = await res.json();
+		currentProducts = data;
+		renderProducts(currentProducts);
+		setupPriceSlider(data); // 👈 gọi setup thanh kéo
+	}
+
+	function renderProducts(products) {
+	const container = document.getElementById("shop-products");
+	container.innerHTML = products.map(product => `
+		<div class="col-12 col-sm-6 col-lg-4 featureCol mb-7" data-product-id="${product._id}">
+			<div class="border">
+				<div class="imgHolder position-relative w-100 overflow-hidden">
+					<img src="${product.image}" alt="${product.name}" class="img-fluid w-100">
+					<ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+						<li class="mr-2 overflow-hidden">
+							<a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+						</li>
+						<li class="mr-2 overflow-hidden">
+							<a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+						</li>
+						<li class="mr-2 overflow-hidden">
+							<a href="shop-detail.html?id=${product._id}" class="fa-solid fa-eye"></a>
+						</li>
+					</ul>
+				</div>
+				<div class="text-center py-5 px-4">
+					<span class="title d-block mb-2"><a href="#">${product.name}</a></span>
+					<span class="price d-block fwEbold">
+						<strong>${Number(product.price).toLocaleString("vi-VN")}</strong> <small>VNĐ</small>
+					</span>
+				</div>
+			</div>
+		</div>
+	`).join("");
+}
+
+
+	function setupPriceSlider(products) {
+		const prices = products.map(p => p.price);
+		const maxPrice = Math.max(...prices);
+
+		$("#slider-range").slider({
+			range: true,
+			min: 0,
+			max: maxPrice,
+			values: [0, maxPrice],
+			slide: function (event, ui) {
+				$("#amount").text(`₫${ui.values[0].toLocaleString()} - ₫${ui.values[1].toLocaleString()}`);
+				$("#amount1").val(ui.values[0]);
+				$("#amount2").val(ui.values[1]);
+			}
+		});
+
+		// Gán mặc định ban đầu
+		$("#amount").text(`₫0 - ₫${maxPrice.toLocaleString()}`);
+		$("#amount1").val(0);
+		$("#amount2").val(maxPrice);
+	}
+
+	// Sự kiện khi bấm nút "Lọc"
+	document.querySelector(".filter-ranger-form button").addEventListener("click", () => {
+		const minPrice = parseInt(document.getElementById("amount1").value);
+		const maxPrice = parseInt(document.getElementById("amount2").value);
+
+		const filtered = currentProducts.filter(p => p.price >= minPrice && p.price <= maxPrice);
+		renderProducts(filtered);
+	});
+	// Khởi động
+	document.addEventListener("DOMContentLoaded", loadAndRenderProducts);
+</script>
+
+
+<script>
+	document.getElementById("emailForm").addEventListener("submit", function (event) {
+	  event.preventDefault(); // Ngăn chặn load lại trang
+  
+	  // Lấy email từ input
+	  var userEmail = document.getElementById("user_email").value;
+  
+	  // Gửi email qua EmailJS
+	  emailjs.send("service_vlgsbj8", "template_ls2rlzt", {
+		user_email: userEmail,  // Dữ liệu gửi đi
+	  })
+	  .then(response => {
+		alert("Email đã được gửi thành công! 🎉");
+	  })
+	  .catch(error => {
+		alert("Lỗi khi gửi email: " + error.text);
+	  });
+	});
+  </script>
+  <script>
+	document.addEventListener("DOMContentLoaded", () => {
+	  fetch("/api/products")
+		.then(res => res.json())
+		.then(data => {
+		  const container = document.getElementById("shop-products");
+		  container.innerHTML = data.map(product => `
+			<div class="col-12 col-sm-6 col-lg-4 featureCol mb-7" data-product-id="${product._id}">
+			  <div class="border">
+				<div class="imgHolder position-relative w-100 overflow-hidden">
+				  <img src="${product.image}" alt="${product.name}" class="img-fluid w-100">
+				  <ul class="list-unstyled postHoverLinskList d-flex justify-content-center m-0">
+					<li class="mr-2 overflow-hidden">
+					  <a href="javascript:void(0);" class="fa-solid fa-heart" onclick="addToFavorites(this)"></a>
+					</li>              
+					<li class="mr-2 overflow-hidden">
+					  <a href="javascript:void(0);" class="fa-solid fa-cart-shopping" onclick="addToCart(this)"></a>
+					</li>
+					<li class="mr-2 overflow-hidden">
+					  <a href="shop-detail.html?id=${product._id}" class="fa-solid fa-eye"></a>
+					</li>
+				  </ul>
+				</div>
+				<div class="text-center py-5 px-4">
+				  <span class="title d-block mb-2">
+					<a href="#">${product.name}</a>
+				  </span>
+				  <span class="price d-block fwEbold">
+					<strong>${Number(product.price).toLocaleString("vi-VN")}</strong> <small>VNĐ</small>
+				  </span>
+				</div>
+			  </div>
+			</div>
+		  `).join("");
+		});
+	});
+  </script>
+  
+
+  <script>
+	function addToCart(element) {
+		const token = localStorage.getItem("token");
+		if (!token) {
+			alert("Bạn chưa đăng nhập!");
+			console.log("Token không tồn tại trong localStorage");
+			window.location.href = "login.html";
+			return;
+		}
+	
+		const productCard = element.closest('.featureCol');
+		if (!productCard) {
+			console.error("Không tìm thấy thẻ chứa sản phẩm.");
+			return;
+		}
+	
+		const productId = productCard.dataset.productId;
+	
+		if (!productId || !productId.match(/^[a-f\d]{24}$/i)) {
+			alert("❌ Không thể thêm sản phẩm không có ID hợp lệ vào giỏ!");
+			console.error("productId không hợp lệ:", productId);
+			return;
+		}
+	
+		const imgElement = productCard.querySelector('.imgHolder img');
+		const image = imgElement ? imgElement.src : '';
+		const titleElement = productCard.querySelector('.title a');
+		const name = titleElement ? titleElement.textContent.trim() : '';
+		const priceElement = productCard.querySelector('.price');
+		let price = 0;
+		if (priceElement) {
+			const priceText = priceElement.textContent.trim();
+			price = parseFloat(priceText.replace(/\D/g, ''));
+		}
+	
+		const quantity = 1;
+		const parsedPrice = Number(price);
+		if (isNaN(parsedPrice)) {
+			alert("Giá sản phẩm không hợp lệ.");
+			console.error("Giá sản phẩm không hợp lệ:", price);
+			return;
+		}
+	
+		if (!name || !image || isNaN(quantity) || quantity < 1) {
+			alert("Dữ liệu sản phẩm không đầy đủ hoặc không hợp lệ.");
+			console.error("Dữ liệu sản phẩm không hợp lệ:", { productId, name, image, quantity });
+			return;
+		}
+	
+		const data = {
+			productId: productId,
+			name: name,
+			price: parsedPrice,
+			image: image,
+			quantity: 1
+		};
+	
+		fetch("/api/cart/add", {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				"Authorization": `Bearer ${token}`
+			},
+			body: JSON.stringify(data)
+		})
+		.then(response => {
+			if (!response.ok) {
+				return response.json().then(errData => {
+					if (errData.message && errData.message.includes("Sản phẩm đã có trong giỏ hàng")) {
+						throw new Error("Hàng của bạn đã thêm vào giỏ.");
+					}
+					throw new Error("Lỗi khi thêm vào giỏ hàng");
+				});
+			}
+			return response.json();
+		})
+		.then(result => {
+	if (result.success) {
+		showToast("🛒 Đã thêm vào giỏ hàng!"); // ✅ đúng hàm
+		// Cập nhật localStorage
+		let cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+		if (!cartItems.some(item => item.productId === productId)) {
+			cartItems.push({ productId });
+			localStorage.setItem("cartItems", JSON.stringify(cartItems));
+		}
+	} else {
+		console.error("Lỗi thêm giỏ hàng:", result.message);
+		alert(result.message || "Thêm vào giỏ hàng thất bại.");
+	}
+})
+		.catch(error => {
+			console.error("Lỗi fetch:", error);
+			alert(error.message);
+		});
+	}
+	</script>
+	
+
+<script>
+	function addToFavorites(element) {
+    const productCard = element.closest('.featureCol');
+    const name = productCard.querySelector('.title a')?.innerText.trim();
+    const image = productCard.querySelector('.imgHolder img')?.src;
+    const priceElement = productCard.querySelector('.price strong');
+    const price = priceElement ? parseInt(priceElement.innerText.replace(/\D/g, '')) : 0;
+
+    let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+    if (!favorites.some(item => item.name === name)) {
+        favorites.push({
+            name,
+            image,
+            price // ❌ chỉ lưu số, không thêm VNĐ
+        });
+        localStorage.setItem("favorites", JSON.stringify(favorites));
+        showToast("💖 Đã thêm vào danh sách yêu thích!", "#ff69b4");
+    } else {
+        showToast("ℹ️ Sản phẩm đã có trong danh sách yêu thích!", "#17a2b8");
+    }
+}
+
+</script>
+<script>
+	function viewDetail(element) {
+	  const productCard = element.closest('.featureCol');
+	  const name = productCard.querySelector('.title a').innerText.trim();
+	  const image = productCard.querySelector('.imgHolder img').src;
+	  const priceElement = productCard.querySelector('.price strong');
+	  const price = priceElement ? priceElement.innerText.trim() : "0";
+  
+	  const productData = {
+		name,
+		image,
+		price
+	  };
+  
+	  localStorage.setItem("productDetail", JSON.stringify(productData));
+	}
+  </script>
+  <script>
+	document.addEventListener("DOMContentLoaded", () => {
+	  document.querySelectorAll(".featureCol").forEach((col) => {
+		const titleEl = col.querySelector(".title a");
+		const priceEl = col.querySelector(".price strong");
+		const imgEl = col.querySelector(".imgHolder img");
+		const viewLink = col.querySelector(".fa-eye");
+	
+		if (titleEl && priceEl && imgEl && viewLink) {
+		  const name = titleEl.textContent.trim();
+		  const price = priceEl.textContent.trim(); // Giữ nguyên định dạng (vd: "500.000")
+		  const image = imgEl.getAttribute("src");
+	
+		  // Gắn URL kèm query string vào nút con mắt
+		  const productId = col.getAttribute("data-product-id");
+if (productId) {
+  const url = `shop-detail.html?id=${productId}`;
+  viewLink.setAttribute("href", url);
+  titleEl.setAttribute("href", url);
+}
+		  viewLink.setAttribute("href", url);
+	
+		  // Nếu người dùng bấm vào tên sản phẩm cũng dẫn tới chi tiết
+		  titleEl.setAttribute("href", url);
+		}
+	  });
+	});
+	</script>
+	
+
+	<script>
+		function setProductDetail(product) {
+		  localStorage.setItem("selectedProduct", JSON.stringify(product));
+		}
+	  </script>
+	
+<script>
+	function showToast(message, backgroundColor = "#28a745") {
+		let toast = document.getElementById("toast-notification");
+		if (!toast) {
+			toast = document.createElement("div");
+			toast.id = "toast-notification";
+			toast.className = "toast-notification";
+			document.body.appendChild(toast);
+		}
+	
+		// Reset lại nếu toast cũ chưa mất
+		toast.style.backgroundColor = backgroundColor;
+		toast.innerHTML = message;
+		toast.style.animation = "none"; // Reset animation
+		void toast.offsetWidth; // Trigger reflow để animation chạy lại
+		toast.style.animation = "slideUpFadeOut 3s forwards";
+	
+		setTimeout(() => {
+			toast.remove();
+		}, 3000);
+	}
+	</script>
+	
+</body>
+</html>

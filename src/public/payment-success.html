@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thanh toán thành công</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <style>
+    body {
+      text-align: center;
+      margin-top: 50px;
+    }
+    .account-info {
+      margin-top: 40px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+    }
+    .account-info h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Thanh toán thành công!</h1>
+  <p>Cảm ơn bạn đã mua hàng. Chúc bạn chơi game vui vẻ 😊</p>
+  <a href="index.html" class="btn btn-success mt-3">Về trang chủ</a>
+
+  <div id="account-container"></div>
+
+  <script>
+    async function showAccountInfoAfterPayment() {
+      const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+
+      if (cartItems.length === 0) {
+        console.log("Giỏ hàng localStorage trống.");
+        return;
+      }
+
+      try {
+        const accountInfoList = await Promise.all(cartItems.map(async (item) => {
+          const productRes = await fetch(`/api/products/${item.productId}`);
+          const productData = await productRes.json();
+
+          return {
+            name: productData.name,
+            accountUsername: productData.accountUsername,
+            accountPassword: productData.accountPassword
+          };
+        }));
+
+        const container = document.getElementById("account-container");
+        container.classList.add("account-info");
+
+        container.innerHTML = `
+          <h2>🔫 Thông tin tài khoản game của bạn:</h2>
+          ${accountInfoList.map(info => `
+            <div class="border-bottom mb-3 pb-2">
+              <p><strong>Tên sản phẩm:</strong> ${info.name}</p>
+              <p><strong>Tài khoản:</strong> ${info.accountUsername}</p>
+              <p><strong>Mật khẩu:</strong> ${info.accountPassword}</p>
+            </div>
+          `).join("")}
+        `;
+
+      } catch (error) {
+        console.error("❌ Lỗi khi lấy tài khoản:", error);
+        alert("Có lỗi khi tải thông tin tài khoản!");
+      } finally {
+        setTimeout(() => {
+          localStorage.removeItem("cartItems");
+          console.log("🗑️ Đã xóa giỏ hàng localStorage.");
+        }, 3000);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", showAccountInfoAfterPayment);
+  </script>
+
+</body>
+</html>

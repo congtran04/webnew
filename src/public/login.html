@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e8f5e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 128, 0, 0.3);
+            text-align: center;
+            width: 300px;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+        h2 {
+            color: #2e7d32;
+        }
+        input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            border: 1px solid #81c784;
+            border-radius: 5px;
+            outline: none;
+            margin: auto;
+        }
+        button {
+            background-color: #2e7d32;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        a {
+            color: #2e7d32;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <h2>Đăng nhập</h2>
+            <form id="login-form" onsubmit="event.preventDefault(); login();">
+                <input type="text" id="login-username" placeholder="Tên đăng nhập">
+                <input type="password" id="login-password" placeholder="Mật khẩu">
+                <div style="text-align: right; margin-bottom: 10px;">
+                    <a href="forgot-password.html" style="font-size: 0.9em;">Quên mật khẩu?</a>
+                </div>
+                <button type="submit">Đăng nhập</button>
+            </form>            
+            <p>Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+        </div>
+    </div>
+    <script>
+       async function login() {
+    let username = document.getElementById("login-username").value;
+    let password = document.getElementById("login-password").value;
+
+    if (!username || !password) {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    try {
+        const response = await fetch("http://localhost:5000/api/auth/login", { 
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
+        });
+
+        const data = await response.json();
+        console.log("📌 Phản hồi từ server:", data); // Kiểm tra phản hồi từ server
+
+        if (response.ok && data.token) {
+            console.log("✅ Token nhận được:", data.token);
+
+            // 🔹 Lưu token & role vào localStorage
+            localStorage.setItem("token", data.token);
+localStorage.setItem("role", data.role);
+localStorage.setItem("username", data.username);
+            alert("🎉 Đăng nhập thành công!");
+            window.location.href = "index.html";
+        } else {
+            alert(data.message || "Đăng nhập thất bại!");
+        }
+    } catch (error) {
+        console.error("❌ Lỗi kết nối:", error);
+        alert("Lỗi kết nối đến server!");
+    }
+}
+
+
+</script>
+    
+    
+</body>
+
+</html>
